@@ -306,6 +306,9 @@ textarea.form-control { border-radius: 22px; min-height: 110px; resize: vertical
    5. HEADER & NAVIGATION  (Bootstrap navbar + dropdowns; offcanvas drawer below 1200px)
    ========================================================================== */
 .site-header { z-index: 1030; background: rgba(255, 255, 255, .95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--np-line); }
+/* backdrop-filter makes the header the containing block of its fixed-position children, which squashes the
+   mobile drawer (offcanvas) into the 100px header. Only use the blur where there is no drawer (desktop). */
+@media (max-width: 1199.98px) { .site-header { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; } }
 .navbar { --bs-navbar-padding-y: 0; padding: 0; }
 .navbar > .container { min-height: var(--np-header-h); }
 .brand-logo { display: block; width: 250px; max-width: 100%; height: auto; }
@@ -808,3 +811,7 @@ textarea.form-control { border-radius: 22px; min-height: 110px; resize: vertical
 .ty-help { margin-top: 22px; font-size: .9rem; color: var(--np-muted); }
 .ty-help a { font-weight: 700; color: var(--np-royal-dark); }
 @media (max-width: 700px) { .ty-card { padding: 30px 20px; } }
+
+/* Hide floating call buttons and the sticky register bar while the mobile menu is open */
+body:has(.offcanvas.show) .float-call,
+body:has(.offcanvas.show) .sticky-register { display: none; }
