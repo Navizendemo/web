@@ -1,205 +1,169 @@
-/* Navizen Prime website interactions — extracted from the original HTML. */
-(function(){
-  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+/* ==========================================================================
+   NAVIZEN PRIME — SITE SCRIPT
+   --------------------------------------------------------------------------
+   Loaded on EVERY page after bootstrap.bundle.min.js. Header/footer are plain
+   HTML; this file only adds behaviour. Each feature switches itself on by
+   looking for its hook in the page, so pages never need extra wiring:
 
-  /* mobile menu (drawer + accordions) */
-  var mm=$('#mobileMenu'),ov=$('#overlay');
-  function toggle(o){mm.classList.toggle('open',o);ov.classList.toggle('open',o);document.body.classList.toggle('no-scroll',o);$('#burger').setAttribute('aria-expanded',o?'true':'false')}
-  $('#burger').addEventListener('click',function(){toggle(!mm.classList.contains('open'))});
-  $('#closeMenu').addEventListener('click',function(){toggle(false)});
-  ov.addEventListener('click',function(){toggle(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
-  $$('.mm-acc').forEach(function(acc){
-    var btn=$('button',acc),sub=$('.mm-sub',acc);
-    btn.addEventListener('click',function(){
-      var open=acc.classList.contains('open');
-      $$('.mm-acc.open').forEach(function(o){o.classList.remove('open');$('.mm-sub',o).style.maxHeight='0px';$('button',o).setAttribute('aria-expanded','false')});
-      if(!open){acc.classList.add('open');sub.style.maxHeight=sub.scrollHeight+'px';btn.setAttribute('aria-expanded','true')}
+     .dropdown-submenu .sub-toggle   → fly-out sub menu toggle (touch / mobile)
+     #mainMenu                       → offcanvas closes when a link is chosen
+     form[data-lead-form]            → validation + success state, or redirect to a thank-you page (see below)
+     [data-count]                    → animated counters
+     .banner-img                     → hides a banner image that fails to load
+     .nav-pills / .pillar-tabs       → opens the tab named in the URL #hash
+
+   Lead form contract (works for any form):
+     <form data-lead-form data-success-template="Thanks {name}! We will call {mobile}.">
+       inputs with name="…"; add data-digits to restrict to numbers
+     <div class="lead-success"><span data-success-message></span></div>
+     Optional thank-you redirect: data-redirect="thank-you.html" data-lead-source="home-enquiry"
+     Listen for the result:  document.addEventListener('lead:submitted', e => e.detail)
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var $  = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- 1. Fly-out sub menus: click/tap toggles, hover is handled by CSS ---------- */
+  function initSubmenus() {
+    $$('.dropdown-submenu > .sub-toggle').forEach(function (toggle) {
+      toggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();                       // keep the parent Bootstrap dropdown open
+        var item = toggle.parentElement;
+        var wasOpen = item.classList.contains('open');
+        $$('.dropdown-submenu.open', item.parentElement).forEach(function (s) { s.classList.remove('open'); });
+        item.classList.toggle('open', !wasOpen);
+        toggle.setAttribute('aria-expanded', String(!wasOpen));
+      });
     });
-  });
-  $$('a',mm).forEach(function(a){a.addEventListener('click',function(){toggle(false)})});
-  window.addEventListener('resize',function(){if(window.innerWidth>1100)toggle(false)});
-
-  /* desktop dropdowns: tap-to-open on touch devices */
-  $$('.menu>li.has-dd>a').forEach(function(a){a.addEventListener('click',function(e){
-    if(window.matchMedia('(hover:none)').matches){var li=a.parentNode,was=li.classList.contains('open');$$('.menu>li.open').forEach(function(o){o.classList.remove('open')});if(!was){e.preventDefault();li.classList.add('open')}}
-  })});
-  /* nested mobile accordion */
-  $$('.mm-sub-acc').forEach(function(acc){
-    var btn=$('button',acc),sub=$('.mm-subsub',acc),parent=acc.closest('.mm-sub');
-    btn.addEventListener('click',function(){
-      var open=acc.classList.contains('open');
-      $$('.mm-sub-acc.open',parent).forEach(function(o){o.classList.remove('open');$('.mm-subsub',o).style.maxHeight='0px';$('button',o).setAttribute('aria-expanded','false')});
-      if(!open){acc.classList.add('open');sub.style.maxHeight=sub.scrollHeight+'px';btn.setAttribute('aria-expanded','true')}
-      parent.style.maxHeight=parent.scrollHeight+'px';
+    // closing a dropdown also collapses its fly-outs
+    $$('.navbar .dropdown').forEach(function (dd) {
+      dd.addEventListener('hidden.bs.dropdown', function () {
+        $$('.dropdown-submenu.open', dd).forEach(function (s) { s.classList.remove('open'); });
+      });
     });
-  });
-  /* desktop flyouts: tap-to-open on touch devices */
-  $$('.menu .sub>.sub-t').forEach(function(a){a.addEventListener('click',function(e){
-    if(window.matchMedia('(hover:none)').matches){var sb=a.parentNode,was=sb.classList.contains('open');$$('.menu .sub.open').forEach(function(o){o.classList.remove('open')});if(!was){e.preventDefault();sb.classList.add('open')}}
-  })});
-  document.addEventListener('click',function(e){if(!e.target.closest('.menu'))$$('.menu>li.open').forEach(function(o){o.classList.remove('open')})});
-
-
-  /* hero slider */
-  var slides=$$('.slide'),dots=$('#hDots'),idx=0,timer;
-  var banner=$('.banner');
-  var sliderPaused=false;
-
-  // Create pagination dots
-  slides.forEach(function(_,i){
-    var b=document.createElement('button');
-    b.setAttribute('aria-label','Slide '+(i+1));
-    b.onclick=function(){go(i,true)};
-    dots.appendChild(b);
-  });
-
-  // Change slide
-  function go(i,reset){
-    idx=(i+slides.length)%slides.length;
-
-    slides.forEach(function(s,k){
-      s.classList.toggle('active',k===idx);
-    });
-
-    $$('#hDots button').forEach(function(b,k){
-      b.classList.toggle('active',k===idx);
-    });
-
-    if(reset) start();
   }
 
-  // Start autoplay (8 seconds)
-  function start(){
-    clearInterval(timer);
-
-    if(sliderPaused) return;
-
-    timer=setInterval(function(){
-      go(idx+1);
-    },8000);
+  /* ---------- 2. Offcanvas drawer closes after choosing a real link ---------- */
+  function initDrawer() {
+    var drawer = $('#mainMenu');
+    if (!drawer || !window.bootstrap) return;
+    drawer.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href]');
+      if (!link || link.classList.contains('dropdown-toggle') || link.classList.contains('sub-toggle')) return;
+      var instance = window.bootstrap.Offcanvas.getInstance(drawer);
+      if (instance) instance.hide();
+    });
   }
 
-  // Pause autoplay
-  function pause(){
-    sliderPaused=true;
-    clearInterval(timer);
+  /* ---------- 3. Lead forms ---------- */
+  function fillTemplate(template, data) {
+    return template.replace(/\{(\w+)\}/g, function (_, key) { return data[key] || ''; });
   }
 
-  // Resume autoplay
-  function resume(){
-    sliderPaused=false;
-    start();
+  function initLeadForms() {
+    $$('form[data-lead-form]').forEach(function (form) {
+      // numeric-only inputs
+      $$('input[data-digits], input[type="tel"]', form).forEach(function (input) {
+        input.addEventListener('input', function () {
+          input.value = input.value.replace(/\D/g, '').slice(0, input.maxLength > 0 ? input.maxLength : 15);
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        form.classList.add('was-validated');                 // Bootstrap paints invalid fields
+        if (!form.checkValidity()) {
+          var firstBad = $(':invalid', form);
+          if (firstBad) firstBad.focus();
+          return;
+        }
+
+        var data = {};
+        new FormData(form).forEach(function (value, key) { data[key] = value; });
+        data.name   = data.name   || (form.elements.fName ? form.elements.fName.value : '');
+        data.mobile = data.mobile || (form.elements.fMobile ? form.elements.fMobile.value : '');
+
+        var card = form.closest('.js-lead-card') || form.parentElement;
+        var message = $('[data-success-message]', card);
+        var template = form.getAttribute('data-success-template');
+        if (message && template) message.textContent = fillTemplate(template, data);
+        card.classList.add('is-submitted');
+
+        // TODO: send `data` to your CRM / backend here (fetch POST). The event lets other scripts react.
+        document.dispatchEvent(new CustomEvent('lead:submitted', { detail: data }));
+
+        // Optional: send the lead to a thank-you page (a unique URL per lead type = easy conversion tracking).
+        // <form data-redirect="thank-you.html" data-lead-source="home-enquiry">
+        var redirect = form.getAttribute('data-redirect');
+        if (redirect) {
+          data.source = form.getAttribute('data-lead-source') || data.source || '';
+          try { sessionStorage.setItem('np_lead', JSON.stringify(data)); } catch (err) { /* storage blocked: page still works */ }
+          window.location.href = redirect + (redirect.indexOf('?') < 0 ? '?' : '&') + 'source=' + encodeURIComponent(data.source) +
+            (data.ref ? '&ref=' + encodeURIComponent(data.ref) : '');
+        }
+      });
+
+      form.addEventListener('reset', function () {
+        form.classList.remove('was-validated');
+        var card = form.closest('.js-lead-card');
+        if (card) card.classList.remove('is-submitted');
+      });
+    });
   }
 
-  // Previous and next buttons
-  $('#hPrev').onclick=function(){
-    go(idx-1,true);
-  };
+  /* ---------- 4. Animated counters: <b data-count="5000" data-suffix="+">0</b> ---------- */
+  function initCounters() {
+    var counters = $$('[data-count]');
+    if (!counters.length) return;
 
-  $('#hNext').onclick=function(){
-    go(idx+1,true);
-  };
-
-  // Pause carousel on mouse hover
-  banner.addEventListener('mouseenter',pause);
-  banner.addEventListener('mouseleave',resume);
-
-  // Pause when keyboard focus enters banner
-  banner.addEventListener('focusin',pause);
-  banner.addEventListener('focusout',function(e){
-    if(!banner.contains(e.relatedTarget)){
-      resume();
+    function format(el, value) {
+      el.textContent = value.toLocaleString('en-IN') + (el.getAttribute('data-suffix') || '');
     }
-  });
-
-  // Initialize slider
-  go(0);
-  start();
-
-  /* swipe on touch screens */
-  (function(){
-    var bn=banner,x0=null;
-
-    bn.addEventListener('touchstart',function(e){
-      x0=e.touches[0].clientX;
-    },{passive:true});
-
-    bn.addEventListener('touchend',function(e){
-      if(x0===null)return;
-
-      var dx=e.changedTouches[0].clientX-x0;
-
-      if(Math.abs(dx)>40){
-        go(idx+(dx<0?1:-1),true);
+    function run(el) {
+      var target = parseFloat(el.getAttribute('data-count')) || 0;
+      var start = null, duration = 1600;
+      function frame(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / duration, 1);
+        format(el, Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(frame);
       }
+      requestAnimationFrame(frame);
+    }
 
-      x0=null;
-    },{passive:true});
-  })();
-
-
-
-  /* form validation */
-  var form=$('#leadForm');
-  function setErr(el,bad){el.closest('.field').classList.toggle('err',bad);return bad}
-  $('#fMobile').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'')});
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var bad=false;
-    bad=setErr($('#fName'),$('#fName').value.trim().length<2)||bad;
-    bad=setErr($('#fEmail'),!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#fEmail').value.trim()))||bad;
-    bad=setErr($('#fMobile'),!/^[6-9]\d{9}$/.test($('#fMobile').value))||bad;
-    bad=setErr($('#fClass'),!$('#fClass').value)||bad;
-    bad=setErr($('#tmode'),!$('#tmode').value)||bad;
-    bad=setErr($('#fPrep'),!$('#fPrep').value)||bad;
-    bad=setErr($('#fcity'),$('#fcity').value.trim().length<2)||bad;
-    if(bad)return;
-    var data={};new FormData(form).forEach(function(v,k){data[k]=v});
-    /* TODO: send `data` to your backend / CRM here, e.g. fetch('/api/leads',{method:'POST',body:JSON.stringify(data)}) */
-    console.log('Lead submitted',data);
-    $('#okMsg').textContent='Your '+data.test_mode+' request is received. Our counsellor will call you shortly.';
-    $('.lead-card').classList.add('done');
-  });
-  $$('input,select',form).forEach(function(el){el.addEventListener('input',function(){el.closest('.field')&&el.closest('.field').classList.remove('err')})});
-
-  /* course tabs */
-  $$('.tab').forEach(function(tb){tb.onclick=function(){$$('.tab').forEach(function(x){x.classList.remove('active')});tb.classList.add('active');$$('.tab-panel').forEach(function(p){p.classList.remove('active')});$('#p-'+tb.dataset.t).classList.add('active')}});
-
-  /* menu links that jump to a specific course tab */
-  $$('a[data-tab]').forEach(function(a){a.addEventListener('click',function(){var t=$('.tab[data-t="'+a.dataset.tab+'"]');if(t)t.click()})});
-
-  /* five pillars */
-  $$('.pil-tab').forEach(function(tb){tb.addEventListener('click',function(){
-    $$('.pil-tab').forEach(function(x){x.classList.remove('active')});tb.classList.add('active');
-    $$('.pil-panel').forEach(function(x){x.classList.remove('active')});$('#pil-'+tb.dataset.p).classList.add('active');
-  })});
-
-  /* results slider */
-  var tr=$('#rTrack');
-  if(tr&&$('#rNext')&&$('#rPrev')){
-    $('#rNext').onclick=function(){tr.scrollBy({left:tr.clientWidth*.6,behavior:'smooth'})};
-    $('#rPrev').onclick=function(){tr.scrollBy({left:-tr.clientWidth*.6,behavior:'smooth'})};
+    if (!('IntersectionObserver' in window)) { counters.forEach(function (el) { format(el, parseFloat(el.getAttribute('data-count')) || 0); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { run(entry.target); io.unobserve(entry.target); }
+      });
+    }, { threshold: .4 });
+    counters.forEach(function (el) { io.observe(el); });
   }
 
-  /* testimonials */
-  var ti=$$('.t-item'),td=$('#tDots'),tIdx=0;
-  ti.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Testimonial '+(i+1));b.onclick=function(){showT(i)};td.appendChild(b)});
-  function showT(i){tIdx=i;ti.forEach(function(x,k){x.classList.toggle('active',k===i)});$$('button',td).forEach(function(b,k){b.classList.toggle('active',k===i)})}
-  showT(0);setInterval(function(){showT((tIdx+1)%ti.length)},6000);
+  /* ---------- 5. Banner images: if a file is missing, show the coloured fallback slide ---------- */
+  function initBanner() {
+    $$('.banner-img').forEach(function (img) {
+      img.addEventListener('error', function () { img.remove(); });
+    });
+  }
 
-  /* FAQ accordion */
-  $$('.faq').forEach(function(f){var a=$('.ans',f);$('button',f).onclick=function(){var open=f.classList.contains('open');$$('.faq.open').forEach(function(o){o.classList.remove('open');$('.ans',o).style.maxHeight=0});if(!open){f.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}}});
+  /* ---------- 6. Open the tab / accordion named in the URL (#neet, #syl-jee …) ---------- */
+  function initHashTabs() {
+    if (!location.hash || !window.bootstrap) return;
+    var id = location.hash.slice(1);
+    var trigger = $('[data-bs-target="#' + id + '"]') || $('[data-bs-target="#p-' + id + '"]') || $('[data-bs-target="#syl-' + id + '"]');
+    if (trigger) window.bootstrap.Tab.getOrCreateInstance(trigger).show();
+  }
 
-  /* counters */
-  var cs=$$('[data-count]'),seen=false;
-  function run(){cs.forEach(function(c){var end=+c.dataset.count,suf=c.dataset.suffix||'',st=null;function step(ts){st=st||ts;var p=Math.min((ts-st)/1400,1);c.textContent=Math.floor(end*p).toLocaleString('en-IN')+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
-  if('IntersectionObserver' in window){new IntersectionObserver(function(en,ob){if(en[0].isIntersecting&&!seen){seen=true;run();ob.disconnect()}},{threshold:.4}).observe($('.stats'))}else{run()}
-
-  var CFG={testHourLocal:10}; /* test start hour (24h, local) – edit as needed */
-/* next 4 Sundays */
-  var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  function nextSunday(from){var d=new Date(from);d.setHours(CFG.testHourLocal,0,0,0);var add=(7-d.getDay())%7;d.setDate(d.getDate()+add);if(d<=from)d.setDate(d.getDate()+7);return d}
-  var first=nextSunday(new Date()),sel=$('#dt');
-  for(var i=0;sel&&i<4;i++){var d=new Date(first);d.setDate(first.getDate()+7*i);var lab=days[d.getDay()]+', '+d.getDate()+' '+mons[d.getMonth()]+' '+d.getFullYear();var o=document.createElement('option');o.value=lab;o.textContent=lab+' • '+CFG.testHourLocal+':00 AM';sel.appendChild(o)}
+  document.addEventListener('DOMContentLoaded', function () {
+    initSubmenus();
+    initDrawer();
+    initLeadForms();
+    initCounters();
+    initBanner();
+    initHashTabs();
+  });
 })();

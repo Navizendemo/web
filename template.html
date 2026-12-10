@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Title | Navizen Prime</title>
+  <meta name="description" content="One-sentence summary for search engines.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 + Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- Navizen Prime theme (shared by every page) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================ TOP BAR ============================ -->
+  <div class="topbar">
+    <div class="container d-flex flex-wrap justify-content-center justify-content-md-between align-items-center gap-2 py-2">
+      <div class="d-flex flex-wrap align-items-center gap-4">
+        <a href="tel:7377737790"><i class="fa-solid fa-phone-volume"></i> Toll Free: 7377-7377-90</a>
+        <a class="d-none d-md-inline-flex" href="mailto:info@navizenprime.com"><i class="fa-regular fa-envelope"></i> info@navizenprime.com</a>
+      </div>
+      <p class="d-none d-md-flex align-items-center gap-2 mb-0">
+        <span class="pulse" aria-hidden="true"></span>Admissions open for 2027 batches • Scholarship test every Sunday
+      </p>
+    </div>
+  </div>
+
+  <!-- ====================== HEADER / NAVIGATION ====================== -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-xl" aria-label="Main navigation">
+      <div class="container">
+
+        <a class="navbar-brand" href="index.html" aria-label="Navizen Prime – home">
+          <img src="images/logo.svg" alt="Navizen Prime" class="brand-logo">
+        </a>
+
+        <div class="header-actions order-xl-last d-flex align-items-center gap-2">
+          <a href="contact.html#enquire" class="btn btn-primary d-none d-md-inline-flex">Video Counselling →</a>
+          <button class="navbar-toggler burger d-xl-none" type="button" data-bs-toggle="offcanvas"
+                  data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <!-- Desktop: horizontal menu • Mobile/tablet: slide-in drawer (Bootstrap offcanvas) -->
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+          <div class="offcanvas-header">
+            <h2 class="offcanvas-title" id="mainMenuLabel">Menu</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+          </div>
+
+          <div class="offcanvas-body">
+            <ul class="navbar-nav">
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="courses.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Courses</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="courses.html">All Courses</a></li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item sub-toggle" href="courses.html#jee">IITJEE Prep</a>
+                    <ul class="dropdown-menu submenu">
+                      <li><a class="dropdown-item" href="courses.html#jee">Class 11+12</a></li>
+                      <li><a class="dropdown-item" href="courses.html#jee">Class 12</a></li>
+                      <li><a class="dropdown-item" href="courses.html#jee">Class XII Completed</a></li>
+                    </ul>
+                  </li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item sub-toggle" href="courses.html#neet">NEET Prep</a>
+                    <ul class="dropdown-menu submenu">
+                      <li><a class="dropdown-item" href="courses.html#neet">Class 11+12</a></li>
+                      <li><a class="dropdown-item" href="courses.html#neet">Class 12</a></li>
+                      <li><a class="dropdown-item" href="courses.html#neet">Class XII Completed</a></li>
+                    </ul>
+                  </li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item sub-toggle" href="courses.html#foundation">Olympiads</a>
+                    <ul class="dropdown-menu submenu">
+                      <li><a class="dropdown-item" href="courses.html#foundation">Mathematics</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Junior Science</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Physics</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Chemistry</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Astronomy</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Green</a></li>
+                    </ul>
+                  </li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item sub-toggle" href="courses.html#foundation">Foundation (9-10)</a>
+                    <ul class="dropdown-menu submenu">
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 9</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 10</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 9+10</a></li>
+                    </ul>
+                  </li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item sub-toggle" href="courses.html#foundation">Pre-Foundation (5-8)</a>
+                    <ul class="dropdown-menu submenu">
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 5</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 6</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 7</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 8</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 7+8</a></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="index.html#modes" role="button" data-bs-toggle="dropdown" aria-expanded="false">Learning Modes</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="index.html#modes">Pure Offline</a></li>
+                  <li><a class="dropdown-item" href="index.html#modes">Pure Online</a></li>
+                  <li><a class="dropdown-item" href="index.html#modes">Hybrid</a></li>
+                  <li><a class="dropdown-item" href="courses.html">School Integrated Program</a></li>
+                  <li><a class="dropdown-item" href="courses.html">School Connect Program</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item"><a class="nav-link" href="index.html#about">Why Choose Us</a></li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="resources.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Resources</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="study-material.html">Sample Papers</a></li>
+                  <li><a class="dropdown-item" href="previous-year-papers.html">Previous Year Question Papers</a></li>
+                  <li><a class="dropdown-item" href="syllabus.html">Syllabus &amp; Exam Pattern</a></li>
+                  <li><a class="dropdown-item" href="resources.html">All Resources</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item"><a class="nav-link" href="scholarship.html">Admission Test</a></li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="about.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">More</a>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><a class="dropdown-item" href="about.html">About Us</a></li>
+                  <li><a class="dropdown-item" href="contact.html">Careers</a></li>
+                  <li><a class="dropdown-item" href="resources.html">News</a></li>
+                  <li><a class="dropdown-item" href="resources.html">Notifications</a></li>
+                  <li><a class="dropdown-item" href="resources.html">Blogs</a></li>
+                  <li><a class="dropdown-item" href="contact.html">Contact Us</a></li>
+                </ul>
+              </li>
+            </ul>
+
+            <!-- Drawer-only call to action -->
+            <div class="drawer-cta d-xl-none">
+              <a class="btn btn-primary w-100" href="contact.html#enquire">Book Free Counselling →</a>
+              <a class="drawer-phone" href="tel:7377737790">📞 Toll Free: 7377-7377-90</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- TEMPLATE: copy this file, rename it (e.g. careers.html) and edit. Header, footer and scripts are added by the build. -->
+    <section class="page-hero-sec">
+      <div class="container">
+        <div class="page-hero">
+          <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Page name</li></ol></nav>
+          <h1>Your <span>page title</span></h1>
+          <p class="hero-text">A short supporting sentence.</p>
+          <div class="hero-btns"><a href="scholarship.html" class="btn btn-accent">Take the Scholarship Test →</a><a href="contact.html" class="btn btn-outline-light">Talk to a Counsellor</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Eyebrow</span>
+          <h2>Section <span>heading</span></h2>
+          <p>Short intro line.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4"><div class="card card-lift icon-card h-100"><span class="icon-box">🎯</span><h3>Card title</h3><p>Card text.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="card card-lift icon-card h-100"><span class="icon-box">📚</span><h3>Card title</h3><p>Card text.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="card card-lift icon-card h-100"><span class="icon-box">🏆</span><h3>Card title</h3><p>Card text.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta"><div class="container"><div class="cta-box"><div><h2>Ready to start?</h2><p>Book a free counselling session.</p></div><a href="contact.html" class="btn btn-accent">Enquire Now →</a></div></div></section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-12 col-lg-3">
+          <a href="index.html" aria-label="Navizen Prime – home"><img src="images/white-logo.svg" alt="Navizen Prime" class="brand-logo"></a>
+          <div class="social mt-3">
+            <a class="social-youtube"   href="https://www.youtube.com/"   target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a class="social-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a class="social-facebook"  href="https://www.facebook.com/"  target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a class="social-linkedin"  href="https://www.linkedin.com/"  target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a class="social-x"         href="https://x.com/"             target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h2 class="footer-title">Courses</h2>
+          <ul class="footer-links">
+            <li><a href="courses.html#jee">IITJEE Prep</a></li>
+            <li><a href="courses.html#neet">NEET Prep</a></li>
+            <li><a href="courses.html#foundation">Olympiads</a></li>
+            <li><a href="courses.html#foundation">Foundation (9-10)</a></li>
+            <li><a href="courses.html#foundation">Pre-Foundation (5-8)</a></li>
+            <li><a href="index.html#modes">Learning Modes</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h2 class="footer-title">Quick Links</h2>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="scholarship.html">Admission Test</a></li>
+            <li><a href="study-material.html">Sample Papers</a></li>
+            <li><a href="previous-year-papers.html">Previous Year Question Papers</a></li>
+            <li><a href="syllabus.html">Syllabus &amp; Exam Pattern</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="index.html#faq">FAQs</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-lg-3">
+          <h2 class="footer-title">Stay Connected</h2>
+          <a href="contact.html#enquire" class="btn btn-primary">Video Counselling →</a>
+          <a href="tel:7377737790" class="footer-phone">📞 7377-7377-90</a>
+          <small>Toll Free • Mon-Sun, 9 AM - 7 PM</small>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Navizen Prime. All rights reserved.</span>
+        <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating contact buttons -->
+  <div class="float-call">
+    <a class="float-whatsapp" href="https://wa.me/917377737790" aria-label="Chat on WhatsApp">💬</a>
+    <a class="float-phone" href="tel:7377737790" aria-label="Call toll free">📞</a>
+  </div>
+
+  <!-- Scripts: Bootstrap bundle → shared theme script → optional page script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

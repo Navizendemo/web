@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navizen Quest – Free Scholarship Test, Win up to 100% | Navizen Prime</title>
+  <meta name="description" content="Register free for Navizen Quest, the Navizen Prime scholarship test for Class 6-12, IIT-JEE and NEET. Win up to 100% scholarship.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Same Navizen Prime theme file as the main site (copied into this folder so it deploys on its own) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="has-sticky-register">
+  <!-- ===== Minimal landing-page header: logo + call + register (no site menu, to keep focus on the form) ===== -->
+  <header class="site-header sticky-top">
+    <nav class="navbar" aria-label="Navizen Quest">
+      <div class="container">
+        <a class="navbar-brand" href="index.html" aria-label="Navizen Quest by Navizen Prime">
+          <img src="images/logo.svg" alt="Navizen Prime" class="brand-logo">
+        </a>
+        <div class="header-actions d-flex align-items-center gap-2">
+          <a href="tel:7377737790" class="btn btn-outline-primary d-none d-sm-inline-flex"><i class="fa-solid fa-phone-volume"></i> 7377-7377-90</a>
+          <a href="#register" class="btn btn-accent">Register Free →</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO + FREE REGISTRATION FORM -->
+    <section class="page-hero-sec">
+      <div class="container">
+        <div class="page-hero">
+          <div class="row g-4 g-xl-5 align-items-center">
+            <div class="col-lg-6">
+              <span class="sch-badge"><span class="pulse"></span> Free registration • Test every Sunday</span>
+              <h1 class="sch-title">Navizen <em>Quest</em><br>Win up to 100% scholarship</h1>
+              <p class="hero-text">Navizen Quest is a 90-minute online scholarship test for students of Class 6–12 and droppers aiming at IIT-JEE, NEET, Olympiads and Boards. Register free, take the test from home and let a counsellor walk you through your detailed report and scholarship.</p>
+              <div class="chip-row"><span>🆓 Free to register</span><span>💻 Take it from home</span><span>📊 All-India rank</span><span>🏆 Instant result</span></div>
+              <div class="countdown-label">Next test starts in</div>
+              <div class="countdown" data-countdown aria-live="off"><div><b data-d>00</b><small>Days</small></div><div><b data-h>00</b><small>Hours</small></div><div><b data-m>00</b><small>Mins</small></div><div><b data-s>00</b><small>Secs</small></div></div>
+            </div>
+            <div class="col-lg-6">
+              <div class="form-card js-lead-card" id="register">
+                <span class="ribbon">Free registration</span>
+                <h2 class="h3">Register for Navizen Quest</h2>
+                <p class="mt-1 mb-3">Fill in your details and reserve your seat. Our team will share your test login with you.</p>
+                <form class="needs-validation" novalidate data-lead-form data-redirect="thank-you.html" data-lead-source="navizen-quest" data-success-template="">
+                  <input type="hidden" name="campaign" id="src" value="">
+                  <div class="row g-3">
+                <div class="col-12"><input class="form-control" id="n" name="name" type="text" placeholder="Full name of student" autocomplete="name" aria-label="Student name" required><div class="invalid-feedback">Please enter the student’s name</div></div>
+                <div class="col-sm-6"><input class="form-control" id="pn" name="parent_name" type="text" placeholder="Parent’s name" aria-label="Parent name" required><div class="invalid-feedback">Enter parent’s name</div></div>
+                <div class="col-sm-6"><input class="form-control" id="m" name="mobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit number" autocomplete="tel" aria-label="Mobile" required><div class="invalid-feedback">Enter a valid 10-digit mobile</div></div>
+                <div class="col-12"><input class="form-control" id="e" name="email" type="email" placeholder="you@email.com" autocomplete="email" aria-label="Email" required><div class="invalid-feedback">Enter a valid email</div></div>
+                <div class="col-sm-6"><select class="form-select" id="c" name="class" aria-label="Select class" required><option value="">Select class</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Dropper / Repeater</option></select><div class="invalid-feedback">Select class</div></div>
+                <div class="col-sm-6"><select class="form-select" id="p" name="program" aria-label="Select target" required><option value="">Select target</option><option>IIT-JEE</option><option>NEET</option><option>Foundation / Olympiad</option><option>Boards</option><option>Not sure yet</option></select><div class="invalid-feedback">Select a target</div></div>
+                <div class="col-sm-6"><input class="form-control" id="ci" name="city" type="text" placeholder="Your city" autocomplete="address-level2" aria-label="City" required><div class="invalid-feedback">Enter your city</div></div>
+                <div class="col-sm-6"><select class="form-select" id="st" name="state" aria-label="Select state" required><option value="">Select state</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select><div class="invalid-feedback">Select your state</div></div>
+                <div class="col-12"><select class="form-select" id="dt" name="test_date" aria-label="Test date" required><option value="">Select a test date</option></select><div class="invalid-feedback">Select a test date</div></div>
+                    <div class="col-12">
+                      <div class="form-check consent">
+                        <input class="form-check-input" id="cs" name="consent" type="checkbox" required>
+                        <label class="form-check-label" for="cs">I agree to be contacted by Navizen Prime on call, SMS, WhatsApp and email about the test, results and courses. I accept the <a class="text-royal fw-semibold" href="#">Terms</a> and <a class="text-royal fw-semibold" href="#">Privacy Policy</a>.</label>
+                        <div class="invalid-feedback">Please accept to continue</div>
+                      </div>
+                    </div>
+                    <div class="col-12"><button class="btn btn-accent w-100" type="submit">Register Free →</button></div>
+                  </div>
+                  <p class="text-center small mt-3 mb-0">🔒 Your details are safe with us</p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK FACTS -->
+    <section class="pt-5">
+      <div class="container"><div class="row g-3">
+        <div class="col-6 col-lg-3"><div class="fact-tile"><b>90 min</b><small>Test duration</small></div></div>
+        <div class="col-6 col-lg-3"><div class="fact-tile"><b>60</b><small>Questions</small></div></div>
+        <div class="col-6 col-lg-3"><div class="fact-tile"><b>Free</b><small>Registration</small></div></div>
+        <div class="col-6 col-lg-3"><div class="fact-tile"><b>Instant</b><small>Result &amp; rank</small></div></div>
+      </div></div>
+    </section>
+
+    <!-- SLABS -->
+    <section class="section" id="slabs">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">Scholarship Slabs</span><h2>The better you score, <span>the more you save</span></h2><p>Scholarship is applied on the tuition fee of the course you join. Slabs shown are indicative — your counsellor confirms the final amount.</p></div>
+        <div class="row g-3 g-lg-4">
+      <div class="col-sm-6 col-lg-3"><div class="card slab-card slab-top h-100"><span class="slab-tag">Top</span><div class="pc">100<sup>%</sup></div><h4>Top performers</h4><p>Score in the top band and join with a full tuition waiver.</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="card slab-card h-100"><div class="pc">75<sup>%</sup></div><h4>Excellent</h4><p>Strong scores earn a major fee waiver on your chosen program.</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="card slab-card h-100"><div class="pc">50<sup>%</sup></div><h4>Very good</h4><p>A solid score takes half off the tuition fee.</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="card slab-card h-100"><div class="pc">25<sup>%</sup></div><h4>Good</h4><p>Every qualifying participant gets a meaningful discount.</p></div></div>
+        </div>
+        <p class="text-center text-muted small mt-3">* Scholarship applies to tuition fee only and is subject to terms &amp; conditions and seat availability.</p>
+      </div>
+    </section>
+
+    <!-- WHO CAN APPLY -->
+    <section class="section bg-tint">
+      <div class="container"><div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <span class="eyebrow">Who Can Apply</span>
+          <h2 class="seo-title">Open to students of <span class="text-royal">Class 6 to 12 &amp; droppers</span></h2>
+          <ul class="tick-list">
+            <li>Class 6–10 — Foundation, Olympiad and NTSE aspirants</li>
+            <li>Class 11–12 — IIT-JEE, NEET and Boards aspirants</li>
+            <li>Droppers / repeaters preparing for JEE or NEET</li>
+            <li>Students of any board — CBSE, ICSE or State</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h3 class="h5">Test pattern at a glance</h3>
+            <div class="table-wrap mt-3"><table class="table table-np" style="min-width:0">
+              <thead><tr><th>Class</th><th>Subjects</th><th>Questions</th></tr></thead>
+              <tbody>
+                <tr><td><b>Class 6–8</b></td><td>Maths, Science, Mental Ability</td><td>50</td></tr>
+                <tr><td><b>Class 9–10</b></td><td>Maths, Science, Mental Ability</td><td>60</td></tr>
+                <tr><td><b>Class 11–12 (JEE)</b></td><td>Physics, Chemistry, Maths</td><td>60</td></tr>
+                <tr><td><b>Class 11–12 / Dropper (NEET)</b></td><td>Physics, Chemistry, Biology</td><td>60</td></tr>
+              </tbody>
+            </table></div>
+            <p class="small text-muted mt-3 mb-0">Multiple-choice questions based on school syllabus. No negative marking for Class 6–10.</p>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">How It Works</span><h2>From registration to <span>scholarship in 4 steps</span></h2><p>Simple, transparent and completely online until you meet your counsellor.</p></div>
+        <div class="row g-3 steps">
+      <div class="col-6 col-lg-3"><div class="step"><b>Register free</b><small>Fill the 2-minute form and pick a test date</small></div></div>
+      <div class="col-6 col-lg-3"><div class="step"><b>Get login</b><small>Credentials reach you before the test</small></div></div>
+      <div class="col-6 col-lg-3"><div class="step"><b>Take the test</b><small>60 questions, 90 minutes, from home</small></div></div>
+      <div class="col-6 col-lg-3"><div class="step"><b>Meet counsellor</b><small>Get your report &amp; scholarship</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="section section-navy">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">Beyond the Scholarship</span><h2>What every participant <span>gets</span></h2></div>
+        <div class="row g-4">
+      <div class="col-md-4"><div class="card glass-card h-100"><span class="icon-box">📊</span><h4>Detailed performance report</h4><p>Subject-wise and chapter-wise analysis with strengths and weak areas.</p></div></div>
+      <div class="col-md-4"><div class="card glass-card h-100"><span class="icon-box">🧭</span><h4>Free career counselling</h4><p>One-on-one session to pick the right program, mode and study plan.</p></div></div>
+      <div class="col-md-4"><div class="card glass-card h-100"><span class="icon-box">🎁</span><h4>Free sample paper</h4><p>Sample paper sets to start preparing right away.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faqs">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">FAQs</span><h2>Navizen Quest <span>questions</span></h2></div>
+        <div class="accordion np-accordion mx-auto" id="qFaq">
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq0" aria-expanded="true">Is Navizen Quest free to register?</button></h3>
+          <div id="faq0" class="accordion-collapse collapse show" data-bs-parent="#qFaq"><div class="accordion-body">Yes. Registration takes under two minutes and no payment is required.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false">Do I need to prepare for the test?</button></h3>
+          <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#qFaq"><div class="accordion-body">The test is based on your current school syllabus. Revising your class topics is enough.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">How will I take the online test?</button></h3>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#qFaq"><div class="accordion-body">After you register, your login details are sent to you. Log in on the test day from a laptop, tablet or phone with a stable internet connection.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">When will I get my result and scholarship?</button></h3>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#qFaq"><div class="accordion-body">After the test, a Navizen Prime counsellor calls you to share your detailed report, confirm your scholarship and guide you through admission.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">I did not get my login details</button></h3>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#qFaq"><div class="accordion-body">Check your spam folder first. If it is not there within 30 minutes, call 7377-73-7790 or write to info@navizenprime.com with your registration number.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">Is the scholarship transferable?</button></h3>
+          <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#qFaq"><div class="accordion-body">No. The scholarship is valid only for the registered student and the session mentioned in the offer letter.</div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta"><div class="container"><div class="cta-box"><div><h2>Seats for the next Quest are filling fast</h2><p>Register free — it takes less than two minutes.</p></div><a href="#register" class="btn btn-accent">Register Now →</a></div></div></section>
+
+    <div class="sticky-register"><a href="#register" class="btn btn-accent w-100">🎓 Register Free for Navizen Quest</a></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <a href="https://www.navizenprime.com/" aria-label="Navizen Prime"><img src="images/white-logo.svg" alt="Navizen Prime" class="brand-logo"></a>
+        <div class="text-md-end">
+          <a href="tel:7377737790" class="footer-phone mt-0">📞 7377-7377-90</a>
+          <small>Toll Free • Mon-Sun, 9 AM - 7 PM • info@navizenprime.com</small>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Navizen Prime. All rights reserved.</span>
+        <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="float-call">
+    <a class="float-whatsapp" href="https://wa.me/917377737790" aria-label="Chat on WhatsApp">💬</a>
+    <a class="float-phone" href="tel:7377737790" aria-label="Call toll free">📞</a>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/quest.js"></script>
+</body>
+</html>
