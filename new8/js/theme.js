@@ -14,6 +14,22 @@
     });
   }
   hc.style.setProperty('--bn-interval', (parseInt(hc.getAttribute('data-bs-interval'), 10) || 7000) + 'ms');
+  Array.prototype.forEach.call(items, function (it) {                                  // fill spare height with the banner's edge colour
+    var img = it.querySelector('img'), bg = it.getAttribute('data-bg');
+    function paint(c) { it.style.setProperty('--slide-bg', c); }
+    if (bg) return paint(bg);
+    if (!img) return;
+    function sample() {
+      try {
+        var cv = document.createElement('canvas'); cv.width = cv.height = 8;
+        var cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, 8, 8);
+        var a = cx.getImageData(0, 0, 1, 1).data, b = cx.getImageData(0, 7, 1, 1).data;   // top-left + bottom-left pixels
+        if (a[3] < 200 || b[3] < 200) return;                                              // transparent banner → stay white
+        paint('rgb(' + Math.round((a[0] + b[0]) / 2) + ',' + Math.round((a[1] + b[1]) / 2) + ',' + Math.round((a[2] + b[2]) / 2) + ')');
+      } catch (e) { /* file:// or cross-origin image: keep white */ }
+    }
+    if (img.complete && img.naturalWidth) sample(); else img.addEventListener('load', sample);
+  });
   document.addEventListener('visibilitychange', function () {                         // pause in a background tab
     var c = bootstrap.Carousel.getOrCreateInstance(hc); document.hidden ? c.pause() : c.cycle();
   });
@@ -21,11 +37,17 @@
 
 /* ==========================================================================
    NaviZen Prime – shared theme script (vanilla JS, needs Bootstrap bundle)
-   Modules (each runs only if its markup exists on the page):
-     1 Mobile menu   2 Scroll reveal   3 Count-up numbers   4 Library filter
-     5 Generic lead forms   6 Scholarship registration flow   7 Hero banner carousel · 8 Home page
+   One file for the whole site: home page, inner pages, scholarship page,
+   Navizen Quest campaign and the thank-you pages.
+   Each module runs only if its markup exists on the page:
+     1 Mobile menu · 2 Scroll reveal · 3 Count-up · 4 Library filter · 5 Lead forms (+ thank-you redirect)
+     6 Test registration (#register: paid scholarship flow OR free Navizen Quest) · 7 Hero banner carousel
+     8 Home page · 9 Thank-you pages · 10 Open tab from URL #hash
    Optional config – define BEFORE this file:
      window.NP_CONFIG = { fee:500, endpoint:'/api/leads', payHandler:function(data,fee){...} }
+   Lead form contract:
+     <form data-lead-form data-redirect="thank-you.html" data-lead-source="contact-page" data-success-template="Thanks {name}">
+     Listen for the lead:  document.addEventListener('lead:submitted', e => e.detail)
    ========================================================================== */
 (function () {
   'use strict';
@@ -36,10 +58,11 @@
   var CFG = window.NP_CONFIG = Object.assign({
     fee: 500,                 // scholarship test fee (incl. GST), in rupees
     testHour: 10,             // test starts 10:00 on Sundays (local time)
-    sundays: 6,               // how many upcoming Sundays to offer
+    sundays: 4,               // how many upcoming Sundays to offer
     endpoint: '',             // POST target for lead / registration JSON ('' = log to console only)
     payHandler: null,         // function(data, fee) -> Promise<{paymentId}>  (plug your gateway here)
     demoPayment: true,        // true = simulated payment (no money moves). Set false once payHandler is set
+    paidThankYou: 'thank-you-scholarship.html',
     whatsapp: '917377737790'
   }, window.NP_CONFIG || {});
 
@@ -50,6 +73,18 @@
       .catch(function (e) { console.error('[NP] submit failed', e); });
   }
   function rupees(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function formData(form) { var d = {}; new FormData(form).forEach(function (v, k) { d[k] = v; }); return d; }
+  function fill(tpl, data) { return String(tpl).replace(/\{(\w+)\}/g, function (_, k) { return data[k] || ''; }); }
+  function digitsOnly(root) {
+    $$('input[data-digits], input[type="tel"]', root).forEach(function (i) {
+      i.addEventListener('input', function () { i.value = i.value.replace(/\D/g, '').slice(0, i.maxLength > 0 ? i.maxLength : 15); });
+    });
+  }
+  function remember(lead) { try { sessionStorage.setItem('np_lead', JSON.stringify(lead)); } catch (e) { /* storage blocked: page still works */ } }
+  function go(url, source, ref) {
+    window.location.href = url + (url.indexOf('?') < 0 ? '?' : '&') + 'source=' + encodeURIComponent(source || '') + (ref ? '&ref=' + encodeURIComponent(ref) : '');
+  }
 
   /* ── 1 Mobile menu: close drawer first, then scroll ───────── */
   (function menu() {
@@ -69,12 +104,12 @@
   /* ── 2 Scroll reveal ──────────────────────────────────────── */
   (function reveal() {
     if (!('IntersectionObserver' in window)) return;
-    var sel = '.sec-head,.card,.fact-tile,.step,.mission-box,.accordion-item,.cta-box,.stats .col-6,.toolbar,.table-wrap,.note-box';
+    var sel = '.sec-head,.card,.fact-tile,.step,.mission-box,.accordion-item,.cta-box,.stats .col-6,.toolbar,.table-wrap,.note-box,.file-row,.centre-card,.program-block';
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: .12 });
     $$(sel).forEach(function (el) {
-      if (el.closest('.form-card') || el.closest('.page-hero-sec')) return;       // never hide the hero / forms
+      if (el.closest('.form-card') || el.closest('.page-hero-sec') || el.closest('.ty-card') || el.closest('[hidden]')) return;   // never hide the hero / forms / thank-you card
       var i = Array.prototype.indexOf.call(el.parentNode.children, el) % 4;
       el.style.animationDelay = (i * 90) + 'ms'; el.classList.add('reveal'); io.observe(el);
     });
@@ -108,7 +143,7 @@
         if (ok && term && it.textContent.toLowerCase().indexOf(term) < 0) ok = false;
         it.hidden = !ok; if (ok) n++;
       });
-      if (label) label.textContent = n + (n === 1 ? ' item' : ' items');
+      if (label) label.textContent = n + ' of ' + items.length + ' shown';
       if (empty) empty.style.display = n ? 'none' : 'block';
     }
     if (q) q.addEventListener('input', run);
@@ -116,85 +151,132 @@
     run();
   });
 
-  /* ── 5 Generic lead form (any form[data-lead-form] outside #register) ── */
+  /* ── 5 Lead forms: any form[data-lead-form] outside #register ──
+        validates → shows success message → (optional) redirects to a thank-you page ── */
   $$('[data-lead-form]').forEach(function (form) {
     if (form.closest('#register')) return;
-    var mob = form.querySelector('[name="mobile"]');
-    if (mob) mob.addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, ''); });
+    digitsOnly(form);
     form.addEventListener('submit', function (ev) {
       ev.preventDefault(); form.classList.add('was-validated');
-      if (!form.checkValidity()) return;
-      post(Object.fromEntries(new FormData(form).entries()));
-      var card = form.closest('.js-lead-card'); if (card) card.classList.add('sent');
+      if (!form.checkValidity()) { var bad = $(':invalid', form); if (bad) bad.focus(); return; }
+      var data = formData(form);
+      data.source = form.getAttribute('data-lead-source') || data.source || '';
+      var card = form.closest('.js-lead-card') || form.parentElement;
+      var msg = $('[data-success-message]', card), tpl = form.getAttribute('data-success-template');
+      if (msg && tpl) msg.textContent = fill(tpl, data);
+      card.classList.add('sent', 'is-submitted');
+      post(data);
+      document.dispatchEvent(new CustomEvent('lead:submitted', { detail: data }));
+      var redirect = form.getAttribute('data-redirect');
+      if (redirect) { remember(data); go(redirect, data.source, data.ref); }
+    });
+    form.addEventListener('reset', function () {
+      form.classList.remove('was-validated');
+      var card = form.closest('.js-lead-card'); if (card) card.classList.remove('sent', 'is-submitted');
     });
   });
 
-  /* ── 6 Scholarship registration → review & pay → confirmation ── */
-  (function scholarship() {
+  /* ── 6 Test registration: #register
+        • with #payPane  → scholarship test: details → review & pay → confirmation → thank-you page
+        • without it     → free Navizen Quest: details → thank-you page (form[data-redirect]) ── */
+  (function registration() {
     var card = $('#register'); if (!card) return;
     var form = $('form', card), dt = $('#dt'), payPane = $('#payPane'), okPane = $('#okPane');
-    var fmt = new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], mons = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     // fee placeholders
-    $$('[data-fee]').forEach(function (n) { n.textContent = rupees(CFG.fee); });
+    $$('[data-fee],#fFee,#pFee,#pAmt,#payBtnAmt').forEach(function (n) { n.textContent = rupees(CFG.fee); });
+    var chip = $('#chipFee'); if (chip) chip.textContent = '🎓 Test fee ' + rupees(CFG.fee);
+    $$('[data-demo]').forEach(function (n) { n.hidden = !CFG.demoPayment; });
 
-    $$('[data-demo]').forEach(function (n) { n.hidden = !CFG.demoPayment; });   // demo-mode notice
-
-    // upcoming Sundays (skip a test that starts in less than 12 hours)
-    var dates = [], d = new Date(); d.setHours(CFG.testHour, 0, 0, 0);
-    d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
-    while (dates.length < CFG.sundays) {
-      if (d.getTime() - Date.now() > 12 * 3600 * 1000) dates.push(new Date(d));
-      d.setDate(d.getDate() + 7);
+    // upcoming Sundays
+    function nextSunday(from) {
+      var d = new Date(from); d.setHours(CFG.testHour, 0, 0, 0);
+      d.setDate(d.getDate() + (7 - d.getDay()) % 7);
+      if (d <= from) d.setDate(d.getDate() + 7);
+      return d;
     }
-    dates.forEach(function (x) {
-      var o = document.createElement('option');
-      o.value = x.toISOString(); o.textContent = fmt.format(x) + ' • ' + CFG.testHour + ':00 AM'; dt.appendChild(o);
-    });
+    var first = nextSunday(new Date());
+    if (dt) for (var i = 0; i < CFG.sundays; i++) {
+      var d = new Date(first); d.setDate(first.getDate() + 7 * i);
+      var label = days[d.getDay()] + ', ' + d.getDate() + ' ' + mons[d.getMonth()] + ' ' + d.getFullYear();
+      var o = document.createElement('option'); o.value = label; o.textContent = label + ' • ' + CFG.testHour + ':00 AM'; dt.appendChild(o);
+    }
 
-    // countdown (to selected date, else the next test)
+    // countdown to the next test
     var cd = $('[data-countdown]');
     function tick() {
       if (!cd) return;
-      var target = dt.value ? new Date(dt.value) : dates[0], ms = Math.max(0, target - new Date()), s = Math.floor(ms / 1000);
-      var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-      Object.keys(v).forEach(function (k) { var el = $('[data-' + k + ']', cd); if (el) el.textContent = String(v[k]).padStart(2, '0'); });
+      var diff = first - new Date();
+      if (diff < 0) { first = nextSunday(new Date()); diff = first - new Date(); }
+      var s = Math.floor(diff / 1000), v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+      Object.keys(v).forEach(function (k) { var el = $('[data-' + k + ']', cd); if (el) el.textContent = pad(v[k]); });
     }
-    tick(); setInterval(tick, 1000); dt.addEventListener('change', tick);
+    tick(); setInterval(tick, 1000);
 
-    var mob = $('#m'); mob.addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, ''); });
+    // keep campaign source (utm / ref) with the lead
+    var src = $('#src');
+    if (src) try {
+      var q = new URLSearchParams(location.search);
+      var parts = ['utm_source', 'utm_medium', 'utm_campaign', 'ref'].map(function (k) { return q.get(k) ? k + '=' + q.get(k) : ''; }).filter(Boolean);
+      if (parts.length) src.value = (src.value ? src.value + '?' : '') + parts.join('&');
+    } catch (e) { /* ignore */ }
 
-    var data = {};
-    function show(p) { payPane.hidden = (p !== 'pay'); okPane.hidden = (p !== 'ok'); }
-    function top() { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    $$('input[type="tel"]', card).forEach(function (m) { m.addEventListener('input', function () { m.value = m.value.replace(/\D/g, '').slice(0, 10); }); });
+
+    var lead = null, REG = null;
+    function show(p) { if (payPane) payPane.hidden = (p !== 'pay'); if (okPane) okPane.hidden = (p !== 'ok'); }
+    function top() { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault(); form.classList.add('was-validated');
       if (!form.checkValidity()) { var bad = $(':invalid', form); if (bad) bad.focus(); return; }
-      data = Object.fromEntries(new FormData(form).entries());
-      data.test_date_label = fmt.format(new Date(data.test_date)); data.fee = CFG.fee;
-      post(Object.assign({ stage: 'registered' }, data));
-      $('#pName').textContent = data.name; $('#pDate').textContent = data.test_date_label; $('#pEmail').textContent = data.email;
-      show('pay'); card.classList.add('sent'); top();
+      lead = formData(form);
+      lead.source = form.getAttribute('data-lead-source') || lead.source || 'scholarship-page';
+
+      if (!payPane) {                                              // ── free registration (Navizen Quest) ──
+        lead.ref = (form.getAttribute('data-ref-prefix') || 'NQ') + '-' + Date.now().toString(36).toUpperCase().slice(-6);
+        post(Object.assign({ stage: 'registered' }, lead));
+        document.dispatchEvent(new CustomEvent('lead:submitted', { detail: lead }));
+        card.classList.add('sent', 'is-submitted');
+        var redirect = form.getAttribute('data-redirect');
+        if (redirect) { remember(lead); go(redirect, lead.source, lead.ref); }
+        return;
+      }
+      /* ── paid scholarship test: step 2 ── */
+      REG = 'NP-' + Date.now().toString(36).toUpperCase().slice(-6);
+      post(Object.assign({ stage: 'registered', ref: REG, fee: CFG.fee }, lead));   // save now so abandoned payments can be followed up
+      document.dispatchEvent(new CustomEvent('lead:submitted', { detail: lead }));
+      $('#pName').textContent = lead.name + (lead['class'] ? ' • ' + lead['class'] : '');
+      $('#pDate').textContent = lead.test_date; $('#pEmail').textContent = lead.email;
+      var pb = $('#payBtn'); pb.disabled = false; $('[data-label]', pb).textContent = 'Pay';
+      show('pay'); card.classList.add('sent', 'is-submitted'); top();
     });
 
-    $('#editBtn').addEventListener('click', function (e) { e.preventDefault(); card.classList.remove('sent'); top(); });
+    var edit = $('#editBtn');
+    if (edit) edit.addEventListener('click', function (e) { e.preventDefault(); card.classList.remove('sent', 'is-submitted'); top(); });
 
-    $('#payBtn').addEventListener('click', function () {
-      var btn = this, lbl = $('[data-label]', btn); btn.disabled = true; lbl.textContent = 'Processing';
+    function paid(paymentId) {
+      post(Object.assign({ stage: 'paid', ref: REG, paymentId: paymentId, fee: CFG.fee }, lead));
+      $('#okRef').textContent = REG;
+      $('#okName').textContent = lead.name + (lead['class'] ? ' • ' + lead['class'] : '');
+      $('#okDate').textContent = lead.test_date; $('#okPay').textContent = paymentId; $('#okEmail').textContent = lead.email;
+      var wa = $('#okWa');
+      if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent('I just registered for the Navizen Prime Scholarship Test (Reg. ' + REG + '). Register here: ' + location.href.split('?')[0]);
+      show('ok'); top();
+      remember({ name: lead.name, parent_name: lead.parent_name, email: lead.email, mobile: lead.mobile, 'class': lead['class'], program: lead.program,
+                 city: lead.city, state: lead.state, test_date: lead.test_date, source: lead.source, ref: REG, payment_id: paymentId, amount: CFG.fee });
+      setTimeout(function () { window.location.href = CFG.paidThankYou + '?ref=' + encodeURIComponent(REG); }, 1200);
+    }
+
+    var payBtn = $('#payBtn');
+    if (payBtn) payBtn.addEventListener('click', function () {
+      var btn = this, lbl = $('[data-label]', btn); btn.disabled = true; lbl.textContent = 'Processing…';
       var run = (!CFG.demoPayment && typeof CFG.payHandler === 'function')
-        ? Promise.resolve(CFG.payHandler(data, CFG.fee))
-        : new Promise(function (r) { setTimeout(function () { r({ paymentId: 'DEMO' + Math.random().toString(36).slice(2, 10).toUpperCase() }); }, 900); });
-      run.then(function (res) {
-        var ref = 'NP-' + String(Math.floor(100000 + Math.random() * 900000)), id = (res && res.paymentId) || '—';
-        post(Object.assign({ stage: 'paid', ref: ref, paymentId: id }, data));
-        $('#okRef').textContent = ref; $('#okName').textContent = data.name; $('#okDate').textContent = data.test_date_label;
-        $('#okPay').textContent = id; $('#okEmail').textContent = data.email;
-        $('#okWa').href = 'https://wa.me/?text=' + encodeURIComponent('I registered for the Navizen Prime Scholarship Test on ' + data.test_date_label + '. Ref: ' + ref);
-        show('ok'); top();
-      }).catch(function () {
-        lbl.textContent = 'Pay'; btn.disabled = false; alert('Payment could not be completed. Please try again.');
-      });
+        ? Promise.resolve(CFG.payHandler(lead, CFG.fee))
+        : new Promise(function (r) { setTimeout(function () { r({ paymentId: 'SIM' + Date.now().toString(36).toUpperCase().slice(-7) }); }, 900); });
+      run.then(function (res) { paid((res && res.paymentId) || '—'); })
+         .catch(function () { lbl.textContent = 'Pay'; btn.disabled = false; alert('Payment could not be completed. Please try again.'); });
     });
 
     // mobile sticky bar hides while the form is on screen
@@ -204,6 +286,42 @@
     }
   })();
 
+  /* ── 9 Thank-you pages: <body class="thank-you-page" data-conversion="…"> ──
+        fills [data-ty="name"] etc. from the saved lead and fires ONE conversion event into dataLayer ── */
+  (function thankYou() {
+    if (!document.body.classList.contains('thank-you-page')) return;
+    var params = new URLSearchParams(location.search), lead = {};
+    try { lead = JSON.parse(sessionStorage.getItem('np_lead') || '{}'); } catch (e) { lead = {}; }
+    if (!lead.ref && params.get('ref')) lead.ref = params.get('ref');
+    if (!lead.source && params.get('source')) lead.source = params.get('source');
+    $$('[data-ty]').forEach(function (el) {
+      var v = lead[el.getAttribute('data-ty')];
+      if (v) el.textContent = v; else if (el.hasAttribute('data-ty-optional')) { var row = el.closest('[data-ty-row]'); if (row) row.hidden = true; }
+    });
+    var first = (lead.name || '').split(' ')[0];
+    $$('[data-ty-first]').forEach(function (el) { if (first) el.textContent = ', ' + first; });
+    var wa = $('#tyWa');
+    if (wa) {
+      var base = location.origin + location.pathname.replace(/[^/]*$/, '') + (wa.getAttribute('data-share-page') || 'index.html');
+      var msg = (wa.getAttribute('data-share-text') || 'I just registered with Navizen Prime') + (lead.ref ? ' (Reg. ' + lead.ref + ')' : '') + '. Register here: ' + base;
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    }
+    var conversion = document.body.getAttribute('data-conversion'), key = 'np_tracked_' + (lead.ref || conversion), already = false;
+    try { already = sessionStorage.getItem(key) === '1'; } catch (e) { /* ignore */ }
+    if (conversion && !already) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: conversion, lead_source: lead.source || '', lead_ref: lead.ref || '', value: lead.amount || 0, currency: 'INR' });
+      try { sessionStorage.setItem(key, '1'); } catch (e) { /* ignore */ }
+    }
+  })();
+
+  /* ── 10 Open the tab named in the URL (#neet, #syl-jee …) ── */
+  (function hashTabs() {
+    if (!location.hash || !window.bootstrap) return;
+    var id = location.hash.slice(1);
+    var t = $('[data-bs-target="#' + id + '"]') || $('[data-bs-target="#p-' + id + '"]') || $('[data-bs-target="#syl-' + id + '"]');
+    if (t) window.bootstrap.Tab.getOrCreateInstance(t).show();
+  })();
 })();
 
 /* ── 8 Home page (index.html, <body class="home">) ─────────────── */
@@ -257,6 +375,13 @@
       var msg=(form.dataset.successTemplate||'').replace('{counselling_mode}',(data.counselling_mode||'').toLowerCase());
       card.querySelector('[data-success-message]').textContent=msg||'Our counsellor will call you shortly.';
       card.classList.add('sent');
+      var redirect=form.getAttribute('data-redirect');                              /* thank-you page: <form data-redirect="thank-you.html"> */
+      if(redirect){
+        data.source=form.getAttribute('data-lead-source')||data.source||'';
+        try{sessionStorage.setItem('np_lead',JSON.stringify(data))}catch(err){}
+        document.dispatchEvent(new CustomEvent('lead:submitted',{detail:data}));
+        window.location.href=redirect+(redirect.indexOf('?')<0?'?':'&')+'source='+encodeURIComponent(data.source);
+      }
     });
   });
 })();
