@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navizen prime. | IIT-JEE, NEET & Class 6-12 Coaching</title>
+  <meta name="description" content="Navizen Prime offers expert coaching for IIT-JEE, NEET and Class 6-12 with online, offline and hybrid learning, mock tests and personal mentorship.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 + Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- Navizen Prime theme (shared by every page) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================ TOP BAR ============================ -->
+  <div class="topbar">
+    <div class="container d-flex flex-wrap justify-content-center justify-content-md-between align-items-center gap-2 py-2">
+      <div class="d-flex flex-wrap align-items-center gap-4">
+        <a href="tel:7377737790"><i class="fa-solid fa-phone-volume"></i> Toll Free: 7377-7377-90</a>
+        <a class="d-none d-md-inline-flex" href="mailto:info@navizenprime.com"><i class="fa-regular fa-envelope"></i> info@navizenprime.com</a>
+      </div>
+      <p class="d-none d-md-flex align-items-center gap-2 mb-0">
+        <span class="pulse" aria-hidden="true"></span>Admissions open for 2027 batches • Scholarship test every Sunday
+      </p>
+    </div>
+  </div>
+
+  <!-- ====================== HEADER / NAVIGATION ====================== -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-xl" aria-label="Main navigation">
+      <div class="container">
+
+        <a class="navbar-brand" href="index.html" aria-label="Navizen Prime – home">
+          <img src="images/logo.svg" alt="Navizen Prime" class="brand-logo">
+        </a>
+
+        <div class="header-actions order-xl-last d-flex align-items-center gap-2">
+          <a href="contact.html#enquire" class="btn btn-primary d-none d-md-inline-flex">Video Counselling →</a>
+          <button class="navbar-toggler burger d-xl-none" type="button" data-bs-toggle="offcanvas"
+                  data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <!-- Desktop: horizontal menu • Mobile/tablet: slide-in drawer (Bootstrap offcanvas) -->
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+          <div class="offcanvas-header">
+            <h2 class="offcanvas-title" id="mainMenuLabel">Menu</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+          </div>
+
+          <div class="offcanvas-body">
+            <ul class="navbar-nav">
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="courses.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Courses</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="courses.html">All Courses</a></li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item sub-toggle" href="courses.html#jee">IITJEE Prep</a>
+                    <ul class="dropdown-menu submenu">
+                      <li><a class="dropdown-item" href="courses.html#jee">Class 11+12</a></li>
+                      <li><a class="dropdown-item" href="courses.html#jee">Class 12</a></li>
+                      <li><a class="dropdown-item" href="courses.html#jee">Class XII Completed</a></li>
+                    </ul>
+                  </li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item sub-toggle" href="courses.html#neet">NEET Prep</a>
+                    <ul class="dropdown-menu submenu">
+                      <li><a class="dropdown-item" href="courses.html#neet">Class 11+12</a></li>
+                      <li><a class="dropdown-item" href="courses.html#neet">Class 12</a></li>
+                      <li><a class="dropdown-item" href="courses.html#neet">Class XII Completed</a></li>
+                    </ul>
+                  </li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item sub-toggle" href="courses.html#foundation">Olympiads</a>
+                    <ul class="dropdown-menu submenu">
+                      <li><a class="dropdown-item" href="courses.html#foundation">Mathematics</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Junior Science</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Physics</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Chemistry</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Astronomy</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Green</a></li>
+                    </ul>
+                  </li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item sub-toggle" href="courses.html#foundation">Foundation (9-10)</a>
+                    <ul class="dropdown-menu submenu">
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 9</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 10</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 9+10</a></li>
+                    </ul>
+                  </li>
+                  <li class="dropdown-submenu">
+                    <a class="dropdown-item sub-toggle" href="courses.html#foundation">Pre-Foundation (5-8)</a>
+                    <ul class="dropdown-menu submenu">
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 5</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 6</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 7</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 8</a></li>
+                      <li><a class="dropdown-item" href="courses.html#foundation">Class 7+8</a></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="index.html#modes" role="button" data-bs-toggle="dropdown" aria-expanded="false">Learning Modes</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="index.html#modes">Pure Offline</a></li>
+                  <li><a class="dropdown-item" href="index.html#modes">Pure Online</a></li>
+                  <li><a class="dropdown-item" href="index.html#modes">Hybrid</a></li>
+                  <li><a class="dropdown-item" href="courses.html">School Integrated Program</a></li>
+                  <li><a class="dropdown-item" href="courses.html">School Connect Program</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item"><a class="nav-link" href="index.html#about">Why Choose Us</a></li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="resources.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Resources</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="study-material.html">Sample Papers</a></li>
+                  <li><a class="dropdown-item" href="previous-year-papers.html">Previous Year Question Papers</a></li>
+                  <li><a class="dropdown-item" href="syllabus.html">Syllabus &amp; Exam Pattern</a></li>
+                  <li><a class="dropdown-item" href="resources.html">All Resources</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item"><a class="nav-link" href="scholarship.html">Admission Test</a></li>
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="about.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">More</a>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><a class="dropdown-item" href="about.html">About Us</a></li>
+                  <li><a class="dropdown-item" href="contact.html">Careers</a></li>
+                  <li><a class="dropdown-item" href="resources.html">News</a></li>
+                  <li><a class="dropdown-item" href="resources.html">Notifications</a></li>
+                  <li><a class="dropdown-item" href="resources.html">Blogs</a></li>
+                  <li><a class="dropdown-item" href="contact.html">Contact Us</a></li>
+                </ul>
+              </li>
+            </ul>
+
+            <!-- Drawer-only call to action -->
+            <div class="drawer-cta d-xl-none">
+              <a class="btn btn-primary w-100" href="contact.html#enquire">Book Free Counselling →</a>
+              <a class="drawer-phone" href="tel:7377737790">📞 Toll Free: 7377-7377-90</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============================ HERO: banner carousel + enquiry form ============================ -->
+    <section class="hero" id="home">
+      <div class="container">
+        <h1 class="visually-hidden">Navizen Prime – IIT-JEE, NEET &amp; Class 6-12 Coaching</h1>
+        <div class="row g-4">
+
+          <!-- Banner carousel (Bootstrap carousel). Images: /images/banner1.png … banner4.png, 16:9 (e.g. 1600 × 900 px). -->
+          <div class="col-xl-8">
+            <div id="heroBanner" class="banner carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="8000"
+                 aria-roledescription="carousel" aria-label="Featured banners">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="3" aria-label="Slide 4"></button>
+              </div>
+
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <a href="scholarship.html"><img class="banner-img" src="images/banner1.png" alt="Dream Big. Score Higher. Navizen Prime"></a>
+                </div>
+                <div class="carousel-item slide-red">
+                  <a href="courses.html"><img class="banner-img" src="images/banner2.png" alt="Navizen Prime – learn live, learn anywhere"></a>
+                </div>
+                <div class="carousel-item slide-orange">
+                  <a href="#enquire"><img class="banner-img" src="images/banner3.png" alt="Navizen Prime – personalised, rank-focused preparation"></a>
+                </div>
+                <div class="carousel-item">
+                  <a href="courses.html#foundation"><img class="banner-img" src="images/banner4.png" alt="Navizen Prime – foundation programs for Class 6-10"></a>
+                </div>
+              </div>
+
+              <button class="carousel-control-prev" type="button" data-bs-target="#heroBanner" data-bs-slide="prev">
+                <span aria-hidden="true">‹</span><span class="visually-hidden">Previous banner</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#heroBanner" data-bs-slide="next">
+                <span aria-hidden="true">›</span><span class="visually-hidden">Next banner</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Enquiry form -->
+          <div class="col-xl-4">
+            <div class="lead-card js-lead-card h-100" id="enquire">
+              <div class="d-flex align-items-center gap-3 mb-1">
+                <span class="lead-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+                </span>
+                <h2 class="lead-title">One Call Can Open New Doors!</h2>
+              </div>
+              <p class="lead-sub">Discover our courses and <b>100% Scholarship</b></p>
+
+              <form class="needs-validation" data-lead-form novalidate data-redirect="thank-you.html" data-lead-source="home-enquiry"
+                    data-success-template="Your {counselling_mode} request is received. Our counsellor will call you shortly.">
+                <div class="row g-2">
+                  <div class="col-12">
+                    <label class="visually-hidden" for="fName">Full name</label>
+                    <input id="fName" name="name" type="text" class="form-control" placeholder="Full name" autocomplete="name" minlength="2" required>
+                    <div class="invalid-feedback">Please enter student name</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="visually-hidden" for="fEmail">Email</label>
+                    <input id="fEmail" name="email" type="email" class="form-control" placeholder="you@email.com" autocomplete="email"
+                           pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+                    <div class="invalid-feedback">Enter a valid email</div>
+                  </div>
+                  <div class="col-6">
+                    <label class="visually-hidden" for="fMobile">Mobile number</label>
+                    <input id="fMobile" name="mobile" type="tel" class="form-control" inputmode="numeric" maxlength="10" placeholder="10-digit number"
+                           autocomplete="tel" pattern="[6-9][0-9]{9}" required>
+                    <div class="invalid-feedback">Enter a valid 10-digit mobile</div>
+                  </div>
+                  <div class="col-6">
+                    <label class="visually-hidden" for="fClass">Class</label>
+                    <select id="fClass" name="class" class="form-select" required>
+                      <option value="">Select class</option>
+                      <option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option>
+                      <option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Dropper / Repeater</option>
+                    </select>
+                    <div class="invalid-feedback">Select class</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="visually-hidden" for="fMode">Counselling mode</label>
+                    <select id="fMode" name="counselling_mode" class="form-select" required>
+                      <option value="">Counselling Mode</option>
+                      <option>Online Counselling</option>
+                      <option>Offline (at centre)</option>
+                    </select>
+                    <div class="invalid-feedback">Select a counselling mode</div>
+                  </div>
+                  <div class="col-6">
+                    <label class="visually-hidden" for="fPrep">Program</label>
+                    <select id="fPrep" name="program" class="form-select" required>
+                      <option value="">Select Program</option>
+                      <option>IIT-JEE (Main + Advanced)</option>
+                      <option>NEET</option>
+                      <option>Foundation (6-10)</option>
+                      <option>Class 11-12 Boards</option>
+                    </select>
+                    <div class="invalid-feedback">Select exam</div>
+                  </div>
+                  <div class="col-6">
+                    <label class="visually-hidden" for="fCity">City</label>
+                    <input id="fCity" name="city" type="text" class="form-control" placeholder="City" autocomplete="address-level2" minlength="2" required>
+                    <div class="invalid-feedback">Enter City</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check consent">
+                      <input class="form-check-input" type="checkbox" id="fConsent" name="consent" required>
+                      <label class="form-check-label" for="fConsent">
+                        I agree to receive calls, SMS &amp; WhatsApp messages from Navizen Prime regarding admission, batches, offers &amp; updates.
+                      </label>
+                      <div class="invalid-feedback">Please accept to continue</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary w-100">Request a Call Back →</button>
+                  </div>
+                </div>
+              </form>
+
+              <div class="lead-success" role="status">
+                <div class="tick">✓</div>
+                <h3>Thank you!</h3>
+                <p data-success-message>Our counsellor will call you shortly.</p>
+                <p class="fw-bold text-royal">Or call 7377-7377-90</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ONLINE / OFFLINE / HYBRID STRIP ============================ -->
+    <section class="mode-sec" id="modes">
+      <div class="container">
+        <div class="mode-box">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <div class="mode-item">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="32" height="22" rx="3"/><path d="M3 38h42M18 31v7M30 31v7"/></svg>
+                <span><b>Online Learning</b><small>Learn from anywhere, anytime</small></span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mode-item">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18 24 6l20 12H4zM8 18v18M18 18v18M30 18v18M40 18v18M4 40h40"/></svg>
+                <span><b>Offline Learning</b><small>At our centres across India</small></span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="mode-item">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="24" r="10"/><circle cx="32" cy="24" r="10"/></svg>
+                <span><b>Hybrid Learning</b><small>Best of both, one smart plan</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PROGRAMS ============================ -->
+    <section class="section" id="programs">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Our Programs</span>
+          <h2>Find your path to a <span>top rank</span></h2>
+          <p>Comprehensive programs for every aspiring student</p>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-lg-3">
+            <a href="courses.html#jee" class="program-card program-1">
+              <div><h3>IIT-JEE</h3><small>Main + Advanced<br>Concepts + Practice + Rank</small></div>
+              <span class="go" aria-hidden="true">→</span><span class="art" aria-hidden="true">🎯</span>
+            </a>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <a href="courses.html#neet" class="program-card program-2">
+              <div><h3>NEET</h3><small>Dream. Prepare. Excel.</small></div>
+              <span class="go" aria-hidden="true">→</span><span class="art" aria-hidden="true">🩺</span>
+            </a>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <a href="courses.html#foundation" class="program-card program-3">
+              <div><h3>Foundation<br>Class 6-10</h3><small>Build strong basics</small></div>
+              <span class="go" aria-hidden="true">→</span><span class="art" aria-hidden="true">📚</span>
+            </a>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <a href="courses.html#boards" class="program-card program-4">
+              <div><h3>Class 11-12<br>Boards</h3><small>Score high in boards</small></div>
+              <span class="go" aria-hidden="true">→</span><span class="art" aria-hidden="true">🎓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FEATURE STRIP ============================ -->
+    <section class="feature-strip">
+      <div class="container">
+        <div class="feature-box">
+          <div class="row g-2 text-center">
+            <div class="col-6 col-md-4 col-xl-2"><div class="feature-item"><i aria-hidden="true">🏅</i>Expert Faculty</div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="feature-item"><i aria-hidden="true">🤝</i>Personal Mentorship</div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="feature-item"><i aria-hidden="true">📈</i>Performance Analytics</div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="feature-item"><i aria-hidden="true">🛡️</i>Regular Tests</div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="feature-item"><i aria-hidden="true">🏆</i>Proven Results</div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="feature-item"><i aria-hidden="true">🎥</i>Live + Recorded</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ WHY NAVIZEN PRIME: five pillars ============================ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Why Navizen Prime</span>
+          <h2>Five pillars that <span>build toppers</span></h2>
+          <p>Personal attention, top faculty, focused doubt resolution, the best study material and a rigorous study plan - all in one hybrid program.</p>
+        </div>
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="pillar-tabs" role="tablist" aria-orientation="vertical">
+              <button class="pillar-tab active" id="pillar-1-tab" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#pillar-1" aria-controls="pillar-1" aria-selected="true">
+                <span class="pillar-icon" aria-hidden="true">🤝</span>
+                <span><b>Personal Attention</b><small>A mentor who knows your name &amp; your gaps</small></span>
+              </button>
+              <button class="pillar-tab" id="pillar-2-tab" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#pillar-2" aria-controls="pillar-2" aria-selected="false">
+                <span class="pillar-icon" aria-hidden="true">👩‍🏫</span>
+                <span><b>India’s Top Faculty</b><small>IIT/AIIMS-trained, concept-first teachers</small></span>
+              </button>
+              <button class="pillar-tab" id="pillar-3-tab" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#pillar-3" aria-controls="pillar-3" aria-selected="false">
+                <span class="pillar-icon" aria-hidden="true">💬</span>
+                <span><b>Focused Doubt Resolution</b><small>No question left unanswered</small></span>
+              </button>
+              <button class="pillar-tab" id="pillar-4-tab" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#pillar-4" aria-controls="pillar-4" aria-selected="false">
+                <span class="pillar-icon" aria-hidden="true">📚</span>
+                <span><b>Best Study Material</b><small>Notes, DPPs &amp; PYQs, always updated</small></span>
+              </button>
+              <button class="pillar-tab" id="pillar-5-tab" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#pillar-5" aria-controls="pillar-5" aria-selected="false">
+                <span class="pillar-icon" aria-hidden="true">🗓️</span>
+                <span><b>Rigorous Study Plan</b><small>Week-by-week roadmap to rank day</small></span>
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="tab-content h-100">
+              <div class="tab-pane fade pillar-panel show active" id="pillar-1" role="tabpanel" aria-labelledby="pillar-1-tab" tabindex="0">
+                <span class="pillar-bg-icon" aria-hidden="true">🤝</span>
+                <h3>Personal Attention for every student</h3>
+                <p>Small batches and a dedicated mentor mean your progress is tracked individually - not lost in a crowd.</p>
+                <ul class="pillar-list"><li>Dedicated mentor with weekly one-on-one check-ins</li><li>Individual performance dashboard and goal tracking</li><li>Monthly progress reports and parent-mentor calls</li></ul>
+                <div class="pillar-kpis"><span>Small batches</span><span>1-on-1 mentoring</span><span>Parent reports</span></div>
+              </div>
+              <div class="tab-pane fade pillar-panel" id="pillar-2" role="tabpanel" aria-labelledby="pillar-2-tab" tabindex="0">
+                <span class="pillar-bg-icon" aria-hidden="true">👩‍🏫</span>
+                <h3>India’s top faculty, in your classroom</h3>
+                <p>Learn from experienced educators who turn complex concepts into simple ideas and teach the shortcuts that matter in the exam hall.</p>
+                <ul class="pillar-list"><li>IIT / AIIMS-trained subject experts</li><li>Concept-first teaching with exam-smart problem solving</li><li>Regular faculty training and student feedback loops</li></ul>
+                <div class="pillar-kpis"><span>Expert educators</span><span>Concept clarity</span><span>Exam strategy</span></div>
+              </div>
+              <div class="tab-pane fade pillar-panel" id="pillar-3" role="tabpanel" aria-labelledby="pillar-3-tab" tabindex="0">
+                <span class="pillar-bg-icon" aria-hidden="true">💬</span>
+                <h3>Focused doubt resolution</h3>
+                <p>Doubts are cleared the same day through chat, live sessions and mentor support, so small gaps never become big problems.</p>
+                <ul class="pillar-list"><li>Instant doubt solving through the student app</li><li>Dedicated live doubt-clearing classes</li><li>Topic-wise doubt tracker with mentor escalation</li></ul>
+                <div class="pillar-kpis"><span>Same-day answers</span><span>Live doubt classes</span><span>Doubt tracker</span></div>
+              </div>
+              <div class="tab-pane fade pillar-panel" id="pillar-4" role="tabpanel" aria-labelledby="pillar-4-tab" tabindex="0">
+                <span class="pillar-bg-icon" aria-hidden="true">📚</span>
+                <h3>Best-in-class study material</h3>
+                <p>Carefully designed content that follows the exam pattern, from first reading to final revision.</p>
+                <ul class="pillar-list"><li>Chapter-wise notes, formula cards and revision maps</li><li>Topic-wise DPPs and solved previous-year questions</li><li>Print + digital access, refreshed every session</li></ul>
+                <div class="pillar-kpis"><span>Notes &amp; DPPs</span><span>PYQ banks</span><span>Digital + print</span></div>
+              </div>
+              <div class="tab-pane fade pillar-panel" id="pillar-5" role="tabpanel" aria-labelledby="pillar-5-tab" tabindex="0">
+                <span class="pillar-bg-icon" aria-hidden="true">🗓️</span>
+                <h3>A rigorous, structured study plan</h3>
+                <p>A clear roadmap with milestones, revision cycles and weekly tests keeps you on track from day one to exam day.</p>
+                <ul class="pillar-list"><li>Week-wise planner with syllabus-completion milestones</li><li>Multiple revision cycles before the exam</li><li>Weekly tests with analysis and course correction</li></ul>
+                <div class="pillar-kpis"><span>Weekly planner</span><span>Revision cycles</span><span>Test analysis</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ COURSES ============================ -->
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Courses</span>
+          <h2>Courses built for <span>every class &amp; goal</span></h2>
+          <p>Pick your target exam and learning mode.</p>
+        </div>
+        <ul class="nav nav-pills course-tabs justify-content-center" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="p-jee-tab" data-bs-toggle="pill" data-bs-target="#p-jee" type="button" role="tab" aria-controls="p-jee" aria-selected="true">IIT-JEE</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="p-neet-tab" data-bs-toggle="pill" data-bs-target="#p-neet" type="button" role="tab" aria-controls="p-neet" aria-selected="false">NEET</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="p-found-tab" data-bs-toggle="pill" data-bs-target="#p-found" type="button" role="tab" aria-controls="p-found" aria-selected="false">Foundation 6-10</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="p-boards-tab" data-bs-toggle="pill" data-bs-target="#p-boards" type="button" role="tab" aria-controls="p-boards" aria-selected="false">Class 11-12</button></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="p-jee" role="tabpanel" aria-labelledby="p-jee-tab" tabindex="0">
+            <div class="row g-4 course-grid">
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">2-Year • Class 11</span><h3>JEE Main + Advanced</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>Live classes 5 days/week</li><li>Weekly JEE-pattern tests</li><li>Personal mentor</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">1-Year • Class 12</span><h3>JEE Accelerator</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>Fast-track full syllabus</li><li>30 full-length mocks</li><li>Doubt-clearing sessions</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">Repeaters</span><h3>JEE Dropper Batch</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>Intensive revision + PYQs</li><li>Rank booster test series</li><li>Strategy mentoring</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="p-neet" role="tabpanel" aria-labelledby="p-neet-tab" tabindex="0">
+            <div class="row g-4 course-grid">
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">2-Year • Class 11</span><h3>NEET Foundation Pro</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>NCERT-focused teaching</li><li>Biology deep-dive</li><li>Monthly NEET mocks</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">1-Year • Class 12</span><h3>NEET Accelerator</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>Complete syllabus in 8 months</li><li>25 full-length tests</li><li>Weak-area analytics</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">Repeaters</span><h3>NEET Dropper Batch</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>Daily practice papers</li><li>PYQ-based revision</li><li>Personal mentor calls</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="p-found" role="tabpanel" aria-labelledby="p-found-tab" tabindex="0">
+            <div class="row g-4 course-grid">
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">Class 6-7</span><h3>Foundation Starter</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>Maths &amp; Science basics</li><li>Concept games &amp; activities</li><li>Olympiad exposure</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">Class 8-9</span><h3>Foundation Plus</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>JEE/NEET-oriented concepts</li><li>NTSE &amp; Olympiad prep</li><li>Monthly assessments</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">Class 10</span><h3>Boards + Foundation</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>CBSE / State board mastery</li><li>Sample-paper practice</li><li>Smooth shift to Class 11</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="p-boards" role="tabpanel" aria-labelledby="p-boards-tab" tabindex="0">
+            <div class="row g-4 course-grid">
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">Class 11</span><h3>Boards Mastery 11</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>Chapter-wise concept clarity</li><li>NCERT + HOTS practice</li><li>Term-wise tests</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">Class 12</span><h3>Boards Topper 12</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>Answer-writing workshops</li><li>Previous year papers</li><li>Practical file support</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <article class="card course-card card-lift h-100">
+                  <header class="course-top"><span class="course-tag">Combo</span><h3>Boards + Entrance</h3></header>
+                  <div class="card-body course-body">
+                    <ul class="check-list"><li>One plan for Boards &amp; JEE/NEET</li><li>Unified test series</li><li>Dedicated mentor</li></ul>
+                    <div class="course-price">
+                      <div><small>Starting at</small><b>₹ 00,000</b></div>
+                      <a href="contact.html#enquire" class="btn btn-outline-primary">Enquire</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4"><a href="courses.html" class="btn btn-outline-primary">View all courses →</a></div>
+      </div>
+    </section>
+
+    <!-- ============================ ACADEMIC RESOURCES ============================ -->
+    <section class="section" id="resources">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Academic Resources</span>
+          <h2>Everything to <span>study smarter</span></h2>
+          <p>Free and premium resources for JEE, NEET, Foundation and Boards.</p>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <a href="study-material.html#ncert" class="card resource-card card-lift h-100">
+              <span class="icon-box" aria-hidden="true">📘</span><h3>NCERT Solutions</h3>
+              <p>Step-by-step answers for Class 6-12 Maths, Science, Physics, Chemistry &amp; Biology.</p><em>Get access →</em>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a href="previous-year-papers.html" class="card resource-card card-lift h-100">
+              <span class="icon-box" aria-hidden="true">📝</span><h3>Previous Year Papers</h3>
+              <p>JEE Main, JEE Advanced and NEET papers with detailed video solutions.</p><em>Get access →</em>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a href="scholarship.html" class="card resource-card card-lift h-100">
+              <span class="icon-box" aria-hidden="true">🧾</span><h3>Sample &amp; Mock Papers</h3>
+              <p>Board and entrance sample papers built to the latest exam pattern.</p><em>Get access →</em>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a href="study-material.html#formula" class="card resource-card card-lift h-100">
+              <span class="icon-box" aria-hidden="true">🧮</span><h3>Formula Sheets &amp; Notes</h3>
+              <p>Quick-revision formulae, reaction charts and concept maps for every chapter.</p><em>Get access →</em>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a href="syllabus.html" class="card resource-card card-lift h-100">
+              <span class="icon-box" aria-hidden="true">🗂️</span><h3>Syllabus &amp; Exam Pattern</h3>
+              <p>Chapter weightage, marking scheme and exam-day guidelines in one place.</p><em>Get access →</em>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a href="resources.html" class="card resource-card card-lift h-100">
+              <span class="icon-box" aria-hidden="true">📰</span><h3>Exam Updates &amp; Blog</h3>
+              <p>Latest notifications, cut-offs, counselling dates and preparation strategies.</p><em>Read more →</em>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ STUDY & SCORE ============================ -->
+    <section class="section" id="study">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Study &amp; Score</span>
+          <h2>Study smarter, <span>score higher</span></h2>
+          <p>Notes, practice banks and test series - all in one place.</p>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="panel-box panel-orange h-100">
+              <span class="panel-bg-icon" aria-hidden="true">📘</span>
+              <span class="eyebrow">Study Material</span>
+              <h3>Chapter-wise notes, PYQs &amp; practice sets</h3>
+              <p>Download concise notes, formula sheets and solved previous-year questions for every subject.</p>
+              <ul class="star-list"><li>Topic-wise DPPs with solutions</li><li>NCERT exemplar walkthroughs</li><li>Formula cards &amp; revision maps</li></ul>
+              <a href="study-material.html" class="btn btn-navy">Get Free Samples →</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="panel-box panel-navy h-100" id="score">
+              <span class="panel-bg-icon" aria-hidden="true">📊</span>
+              <span class="eyebrow">Score • Test Series</span>
+              <h3>Mock tests with All-India Ranking</h3>
+              <p>Real exam interface, instant analysis and a rank that tells you where you stand.</p>
+              <ul class="star-list"><li>Chapter, part &amp; full-length tests</li><li>Question-level time analytics</li><li>Personalised improvement plan</li></ul>
+              <a href="scholarship.html" class="btn btn-accent">Take a Free Test →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ STATS ============================ -->
+    <section class="stats">
+      <div class="container">
+        <div class="row g-4 text-center">
+          <div class="col-6 col-lg-3"><b data-count="15" data-suffix="+">0</b><span>Average Years of Experience</span></div>
+          <div class="col-6 col-lg-3"><b data-count="100" data-suffix="%">0</b><span>Student Development</span></div>
+          <div class="col-6 col-lg-3"><b data-count="100" data-suffix="%">0</b><span>Performance Tracking</span></div>
+          <div class="col-6 col-lg-3"><b data-count="99" data-suffix="%">0</b><span>Parent satisfaction</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FAQ ============================ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">FAQs</span>
+          <h2>Frequently asked <span>questions</span></h2>
+        </div>
+        <div class="accordion np-accordion mx-auto" id="faqAccordion">
+
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">What courses does Navizen Prime offer?</button></h3>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">We offer IIT-JEE (Main + Advanced), NEET, Foundation programs for Class 6-10, and Class 11-12 board preparation in online, offline and hybrid modes.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">What makes Navizen Prime a top choice for test prep?</button></h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Expert faculty, personal mentorship, AI-driven analytics, regular mock tests and a proven track record of top ranks.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Do you offer dedicated test series and mock tests?</button></h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes. Chapter tests, part tests and full-length mocks in the real JEE/NEET pattern with All-India ranking and detailed analysis.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">How is the learning experience personalised?</button></h3>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Our platform tracks performance across chapters and recommends targeted practice, revision plans and mentor sessions for each student.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Are classes live or recorded?</button></h3>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Both. Attend live interactive classes and revisit any lecture later through recordings in the student app.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">Why choose Navizen Prime for IIT-JEE and NEET?</button></h3>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">A structured curriculum, concept-first teaching, high-quality practice material and consistent mentoring help students build rank-level confidence.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">Do you follow a hybrid learning model?</button></h3>
+            <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes. Students can combine centre classes with live online sessions and recorded content, switching modes without losing progress.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">How is AI used for test preparation?</button></h3>
+            <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">AI identifies weak topics, adapts practice difficulty, estimates rank potential and suggests the next best chapter to study.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">What foundation courses are available?</button></h3>
+            <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Foundation Starter (6-7), Foundation Plus (8-9) and Boards + Foundation (10) covering Maths, Science, Olympiads and NTSE.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq10" aria-expanded="false" aria-controls="faq10">How do I get a scholarship?</button></h3>
+            <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Register for our <a class="text-royal fw-semibold" href="scholarship.html">Scholarship Test</a>. Your score decides the scholarship - up to 100%.</div></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ABOUT / SEO TEXT ============================ -->
+    <section class="section">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <span class="eyebrow">About Navizen Prime</span>
+            <h2 class="seo-title">Your partner from <span class="text-royal">Class 6 to rank day</span></h2>
+            <p class="text-muted">Navizen Prime helps students in Classes 6-12 strengthen fundamentals, solve tougher problems and prepare confidently for IIT-JEE, NEET and board exams.</p>
+            <p class="text-muted">Whether your child needs extra practice, structured guidance or an exam-focused plan, our hybrid model gives step-by-step support at every stage of the journey.</p>
+            <div class="tag-list">
+              <span>JEE Coaching</span><span>NEET Coaching</span><span>Foundation Courses</span>
+              <span>Online Classes</span><span>Mock Tests</span><span>Scholarship Test</span>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="visual-grid">
+              <div><i aria-hidden="true">⚛️</i>Physics</div><div><i aria-hidden="true">🧪</i>Chemistry</div><div><i aria-hidden="true">➗</i>Maths</div>
+              <div><i aria-hidden="true">🧬</i>Biology</div><div><i aria-hidden="true">📖</i>Boards</div><div><i aria-hidden="true">🏅</i>Olympiads</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CALL TO ACTION ============================ -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div><h2>🏆 Join Navizen Prime Today!</h2><p>Let’s build a brighter future together.</p></div>
+          <a href="contact.html#enquire" class="btn btn-accent">Book Free Counselling →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-12 col-lg-3">
+          <a href="index.html" aria-label="Navizen Prime – home"><img src="images/white-logo.svg" alt="Navizen Prime" class="brand-logo"></a>
+          <div class="social mt-3">
+            <a class="social-youtube"   href="https://www.youtube.com/"   target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a class="social-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a class="social-facebook"  href="https://www.facebook.com/"  target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a class="social-linkedin"  href="https://www.linkedin.com/"  target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a class="social-x"         href="https://x.com/"             target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h2 class="footer-title">Courses</h2>
+          <ul class="footer-links">
+            <li><a href="courses.html#jee">IITJEE Prep</a></li>
+            <li><a href="courses.html#neet">NEET Prep</a></li>
+            <li><a href="courses.html#foundation">Olympiads</a></li>
+            <li><a href="courses.html#foundation">Foundation (9-10)</a></li>
+            <li><a href="courses.html#foundation">Pre-Foundation (5-8)</a></li>
+            <li><a href="index.html#modes">Learning Modes</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h2 class="footer-title">Quick Links</h2>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="scholarship.html">Admission Test</a></li>
+            <li><a href="study-material.html">Sample Papers</a></li>
+            <li><a href="previous-year-papers.html">Previous Year Question Papers</a></li>
+            <li><a href="syllabus.html">Syllabus &amp; Exam Pattern</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="index.html#faq">FAQs</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-lg-3">
+          <h2 class="footer-title">Stay Connected</h2>
+          <a href="contact.html#enquire" class="btn btn-primary">Video Counselling →</a>
+          <a href="tel:7377737790" class="footer-phone">📞 7377-7377-90</a>
+          <small>Toll Free • Mon-Sun, 9 AM - 7 PM</small>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Navizen Prime. All rights reserved.</span>
+        <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating contact buttons -->
+  <div class="float-call">
+    <a class="float-whatsapp" href="https://wa.me/917377737790" aria-label="Chat on WhatsApp">💬</a>
+    <a class="float-phone" href="tel:7377737790" aria-label="Call toll free">📞</a>
+  </div>
+
+  <!-- Scripts: Bootstrap bundle → shared theme script → optional page script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
