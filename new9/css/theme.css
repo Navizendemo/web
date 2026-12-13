@@ -205,7 +205,7 @@ body:not(.home){background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hi
 :where(body:not(.home)) .ok-btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
 :where(body:not(.home)) .fact-tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.5rem 1rem;text-align:center;height:100%;transition:.3s}
 :where(body:not(.home)) .fact-tile:hover{border-color:var(--navy);transform:translateY(-4px)}
-:where(body:not(.home)) .fact-tile b{display:block;font-size:1.6rem;font-weight:600;color:var(--navy)}
+:where(body:not(.home)) .fact-tile b{display:block;font-size:1.2rem;font-weight:600;color:var(--navy)}
 :where(body:not(.home)) .fact-tile small{color:var(--muted)}
 :where(body:not(.home)) .slab-card{padding:2rem 1.5rem;text-align:center;position:relative;transition:.3s}
 :where(body:not(.home)) .slab-card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(14,27,77,.35)}
