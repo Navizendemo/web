@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholarship Test – Win up to 100% | Navizen Prime</title>
+<meta name="description" content="Register for the Navizen Quest Scholarship Test (NPST). Pay online, get login credentials by email, take the test and win up to 100% scholarship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="css/theme.css">
+<style>
+/* ── Test date highlight, test mode, payment notices (uses theme.css variables with fallbacks) ── */
+.test-date-card{display:flex;align-items:stretch;gap:0;margin:1.1rem 0 1.25rem;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(10,25,70,.18);border:2px solid var(--accent,#f5a623);max-width:520px}
+.test-date-card .tdc-cal{flex:0 0 112px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.7rem .5rem;background:var(--navy,#0b1f4b);color:#fff;text-align:center;line-height:1}
+.test-date-card .tdc-cal small{font-size:.8rem;font-weight:600;letter-spacing:.06em;opacity:.85}
+.test-date-card .tdc-cal b{font-size:3.1rem;font-weight:800;margin:.15rem 0;color:var(--accent,#f5a623)}
+.test-date-card .tdc-body{display:flex;flex-direction:column;justify-content:center;gap:.2rem;padding:.8rem 1rem;color:var(--navy,#0b1f4b)}
+.test-date-card .tdc-kicker{font-size:.8rem;font-weight:700;color:var(--royal,#1f4fd8)}
+.test-date-card .tdc-body strong{font-size:1.3rem;font-weight:800;line-height:1.2}
+.test-date-card .tdc-body span:last-child{font-size:.88rem;color:#4a5568}
+.field-label{font-size:.84rem;font-weight:700;color:var(--navy,#0b1f4b);margin-bottom:.35rem}
+.field-hint{font-size:.78rem;color:#5b6577;margin-top:.3rem}
+.date-pick{border:2px solid var(--accent,#f5a623)!important;background:#fffaf0!important;font-weight:700;color:var(--navy,#0b1f4b)}
+.date-pick:focus{box-shadow:0 0 0 .25rem rgba(245,166,35,.25)!important}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.mode-opt{position:relative;margin:0;cursor:pointer}
+.mode-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.mode-opt span{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border:2px solid #d5dbe8;border-radius:12px;background:#fff;transition:border-color .15s,background .15s}
+.mode-opt b{font-size:.95rem;color:var(--navy,#0b1f4b)}
+.mode-opt small{font-size:.76rem;color:#5b6577}
+.mode-opt input:checked+span{border-color:var(--royal,#1f4fd8);background:#eef3ff;box-shadow:0 0 0 3px rgba(31,79,216,.12)}
+.mode-opt input:focus-visible+span{outline:3px solid var(--royal,#1f4fd8);outline-offset:2px}
+.mode-note{margin-top:.5rem;padding:.5rem .7rem;border-radius:10px;background:#fff7e6;border:1px solid #f3d28a;font-size:.8rem;color:#6b4e00}
+.pay-error{margin:.75rem 0 0;padding:.6rem .8rem;border-radius:10px;background:#fdecea;border:1px solid #f5b5ae;color:#8a1c12;font-size:.85rem;text-align:left}
+.pay-demo{margin:0 0 .75rem;padding:.5rem .7rem;border-radius:10px;background:#fff7e6;border:1px solid #f3d28a;font-size:.8rem;color:#6b4e00;text-align:left}
+@media(max-width:575.98px){.test-date-card .tdc-cal{flex-basis:92px}.test-date-card .tdc-cal b{font-size:2.5rem}.test-date-card .tdc-body strong{font-size:1.1rem}.mode-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="has-sticky">
+<a class="visually-hidden-focusable skip-link btn btn-primary" href="#main">Skip to main content</a>
+
+<div class="topbar">
+  <div class="container d-flex flex-wrap justify-content-center justify-content-md-between align-items-center gap-2 py-2">
+    <div class="d-flex flex-wrap gap-4">
+      <a href="tel:7377737790"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Toll Free 7377-7377-90</a>
+      <a class="d-none d-md-inline" href="mailto:info@navizenprime.com"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@navizenprime.com</a>
+    </div>
+    <span class="d-none d-md-inline"><span class="pulse" aria-hidden="true"></span>&nbsp; Admissions open for 2027 batches &nbsp;·&nbsp; Scholarship test on <b data-td-short>27 Dec 2026</b></span>
+  </div>
+</div>
+
+<header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-xl" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="index.html" aria-label="Navizen Prime home"><img class="brand-logo" alt="Navizen Prime – a Horizon Group Company" src="images/logo.svg"></a>
+      <ul class="navbar-nav main flex-row d-none d-xl-flex mx-auto"><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="courses.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Courses</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="courses.html">All Courses</a></li><li class="dropdown-submenu"><a class="dropdown-item sub-toggle" href="courses.html#jee">IITJEE Prep</a><ul class="dropdown-menu submenu"><li><a class="dropdown-item" href="courses.html#jee">Class 11+12</a></li><li><a class="dropdown-item" href="courses.html#jee">Class 12</a></li><li><a class="dropdown-item" href="courses.html#jee">Class XII Completed</a></li></ul></li><li class="dropdown-submenu"><a class="dropdown-item sub-toggle" href="courses.html#neet">NEET Prep</a><ul class="dropdown-menu submenu"><li><a class="dropdown-item" href="courses.html#neet">Class 11+12</a></li><li><a class="dropdown-item" href="courses.html#neet">Class 12</a></li><li><a class="dropdown-item" href="courses.html#neet">Class XII Completed</a></li></ul></li><li class="dropdown-submenu"><a class="dropdown-item sub-toggle" href="courses.html#foundation">Olympiads</a><ul class="dropdown-menu submenu"><li><a class="dropdown-item" href="courses.html#foundation">Mathematics</a></li><li><a class="dropdown-item" href="courses.html#foundation">Junior Science</a></li><li><a class="dropdown-item" href="courses.html#foundation">Physics</a></li><li><a class="dropdown-item" href="courses.html#foundation">Chemistry</a></li><li><a class="dropdown-item" href="courses.html#foundation">Astronomy</a></li><li><a class="dropdown-item" href="courses.html#foundation">Green</a></li></ul></li><li class="dropdown-submenu"><a class="dropdown-item sub-toggle" href="courses.html#foundation">Foundation (9-10)</a><ul class="dropdown-menu submenu"><li><a class="dropdown-item" href="courses.html#foundation">Class 9</a></li><li><a class="dropdown-item" href="courses.html#foundation">Class 10</a></li><li><a class="dropdown-item" href="courses.html#foundation">Class 9+10</a></li></ul></li><li class="dropdown-submenu"><a class="dropdown-item sub-toggle" href="courses.html#foundation">Pre-Foundation (5-8)</a><ul class="dropdown-menu submenu"><li><a class="dropdown-item" href="courses.html#foundation">Class 5</a></li><li><a class="dropdown-item" href="courses.html#foundation">Class 6</a></li><li><a class="dropdown-item" href="courses.html#foundation">Class 7</a></li><li><a class="dropdown-item" href="courses.html#foundation">Class 8</a></li><li><a class="dropdown-item" href="courses.html#foundation">Class 7+8</a></li></ul></li></ul></li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="index.html#modes" role="button" data-bs-toggle="dropdown" aria-expanded="false">Learning Modes</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="index.html#modes">Pure Offline</a></li><li><a class="dropdown-item" href="index.html#modes">Pure Online</a></li><li><a class="dropdown-item" href="index.html#modes">Hybrid</a></li><li><a class="dropdown-item" href="courses.html">School Integrated Program</a></li><li><a class="dropdown-item" href="courses.html">School Connect Program</a></li></ul></li><li class="nav-item"><a class="nav-link" href="index.html#about">Why Choose Us</a></li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="resources.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Resources</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="study-material.html">Sample Papers</a></li><li><a class="dropdown-item" href="previous-year-papers.html">Previous Year Question Papers</a></li><li><a class="dropdown-item" href="syllabus.html">Syllabus &amp; Exam Pattern</a></li><li><a class="dropdown-item" href="resources.html">All Resources</a></li></ul></li><li class="nav-item"><a class="nav-link active" href="scholarship.html">Admission Test</a></li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="about.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">More</a><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="about.html">About Us</a></li><li><a class="dropdown-item" href="contact.html">Careers</a></li><li><a class="dropdown-item" href="resources.html">News</a></li><li><a class="dropdown-item" href="resources.html">Notifications</a></li><li><a class="dropdown-item" href="resources.html">Blogs</a></li><li><a class="dropdown-item" href="contact.html">Contact Us</a></li></ul></li></ul>
+      <div class="d-flex align-items-center gap-2 ms-auto ms-xl-0">
+        <a href="contact.html#enquire" class="btn btn-accent d-none d-md-inline-flex">Book Free Counselling</a>
+        <button class="navbar-toggler burger d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" style="stroke-width:2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+    <!-- HERO + REGISTRATION FORM -->
+    <section class="page-hero-sec">
+      <div class="container">
+        <div class="page-hero">
+          <div class="row g-4 g-xl-5 align-items-center">
+            <div class="col-lg-6">
+              <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Scholarship Test</li></ol></nav>
+              <span class="sch-badge"><span class="pulse"></span> Registrations open • Test on <span data-td-short>27 Dec 2026</span></span>
+              <h1 class="sch-title">Win up to <em>100% scholarship</em> with NPST</h1>
+              <p class="hero-text">The Navizen Quest Scholarship Test is a 90-minute test, online or at a centre, for students of Class 6–12 and droppers aiming at IIT-JEE, NEET, Olympiads and Boards. Register, pay the test fee online and get your login credentials on email. After the test, a counsellor shares your detailed report and scholarship.</p>
+              <div class="chip-row"><span id="chipFee">🎓 Test fee ₹300</span><span>💻 Online or at a centre</span><span>📊 All-India rank</span><!--<span>🏆 Instant result</span>--></div>
+              <div class="test-date-card" data-testdate-card>
+                <div class="tdc-cal" aria-hidden="true"><small data-td-mon>DEC</small><b data-td-day>27</b><small data-td-year>2026</small></div>
+                <div class="tdc-body"><span class="tdc-kicker">Scholarship test date</span><strong data-td-full>Sunday, 27 December 2026</strong><span data-td-time>Starts 10:00 AM · 90 minutes</span></div>
+              </div>
+              <div class="countdown-label">Test starts in</div>
+              <div class="countdown" data-countdown aria-live="off"><div><b data-d>00</b><small>Days</small></div><div><b data-h>00</b><small>Hours</small></div><div><b data-m>00</b><small>Mins</small></div><div><b data-s>00</b><small>Secs</small></div></div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="form-card js-lead-card" id="register">
+                <span class="ribbon">Register &amp; pay</span>
+                <h2 class="h3">Register for the Scholarship Test</h2>
+                <p class="mt-1 mb-3">Fill in your details, pay the test fee online.</p>
+                <!-- Step 1: details -->
+                <form class="needs-validation" novalidate data-lead-form data-success-template="">
+                  <input type="hidden" name="source" id="src" value="scholarship-page">
+                  <div class="row g-3">
+                    <div class="col-12"><input class="form-control" id="n" name="name" type="text" placeholder="Student Name" autocomplete="name" aria-label="Student name" required><div class="invalid-feedback">Please enter the student’s name</div></div>
+                    <div class="col-sm-6"><input class="form-control" id="pn" name="parent_name" type="text" placeholder="Parent’s Name" aria-label="Parent name" required><div class="invalid-feedback">Enter parent’s name</div></div>
+                    <div class="col-sm-6"><input class="form-control" id="m" name="mobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Mobile Number" autocomplete="tel" aria-label="Mobile" required><div class="invalid-feedback">Enter a valid 10-digit mobile</div></div>
+                    <div class="col-12"><input class="form-control" id="e" name="email" type="email" placeholder="Email Address" autocomplete="email" aria-label="Email" required><div class="invalid-feedback">Enter a valid email</div></div>
+                    <div class="col-sm-6"><select class="form-select" id="c" name="class" aria-label="Select class" required><option value="">Select class</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Class 12 Completed</option></select><div class="invalid-feedback">Select class</div></div>
+                    <div class="col-sm-6"><select class="form-select" id="p" name="program" aria-label="Select target" required><option value="">Need Help for</option><option>School & Boards Exam</option><option>Foundation</option><option>Olympiad</option><option>IIT-JEE</option><option>NEET</option></select><div class="invalid-feedback">Need Help for</div></div>
+                    
+                    <div class="col-sm-6"><select class="form-select" id="st" name="state" aria-label="Select state" required><option value="">Select State</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select><div class="invalid-feedback">Select your state</div></div>
+                    <div class="col-sm-6"><input class="form-control" id="ci" name="city" type="text" placeholder="Your City" autocomplete="address-level2" aria-label="City" required><div class="invalid-feedback">Enter your city</div></div>
+                    <div class="col-12">
+                      <label class="field-label" for="dt">Test date</label>
+                      <select class="form-select date-pick" id="dt" name="test_date" required><option value="Sun, 27 Dec 2026" selected>Sun, 27 Dec 2026</option></select>
+                      <div class="invalid-feedback">Select a test date</div>
+                      <div class="field-hint">Pre-selected: the next scholarship test.</div>
+                    </div>
+                    <div class="col-12">
+                      <div class="field-label" id="modeLbl">Test mode</div>
+                      <div class="mode-grid" role="radiogroup" aria-labelledby="modeLbl">
+                        <label class="mode-opt"><input type="radio" name="test_mode" value="Online (from home)" checked required><span><b>💻 Online</b><small>Take the test from home</small></span></label>
+                        <label class="mode-opt"><input type="radio" name="test_mode" value="Offline (at centre)" required><span><b>🏫 Offline</b><small>Take the test at a centre</small></span></label>
+                      </div>
+                      <div class="mode-note" id="modeNote" hidden>For offline mode our team will call you to confirm your nearest centre and reporting time.</div>
+                    </div>
+                    <div class="col-12">
+                      <div class="form-check consent">
+                        <input class="form-check-input" id="cs" name="consent" type="checkbox" required>
+                        <label class="form-check-label" for="cs">I agree to be contacted by Navizen Prime on call, SMS, WhatsApp and email about the test, results and courses. I accept the <a class="text-royal fw-semibold" href="#">Terms</a> and <a class="text-royal fw-semibold" href="#">Privacy Policy</a>.</label>
+                        <div class="invalid-feedback">Please accept to continue</div>
+                      </div>
+                    </div>
+                    <div class="col-12"><button class="btn btn-primary w-100" type="submit">Continue to Payment →</button></div>
+                  </div>
+                  <p class="text-center small mt-3 mb-0">🔒 Secure online payment • Your data is safe with us</p>
+                </form>
+
+                <div class="lead-success">
+                  <!-- Step 2: review & pay -->
+                  <div id="payPane">
+                    <div class="tick">₹</div>
+                    <h3 class="h4">Review &amp; pay</h3>
+                    <p class="small">Complete the payment to receive your test login credentials.</p>
+                    <div class="pay-summary">
+                      <div class="row-line"><span>Student</span><b id="pName"></b></div>
+                      <div class="row-line"><span>Test date</span><b id="pDate"></b></div>
+                      <div class="row-line"><span>Test mode</span><b id="pMode"></b></div>
+                      <div class="row-line"><span>Credentials sent to</span><b id="pEmail"></b></div>
+                      <div class="row-line"><span>Scholarship Test fee</span><b id="pFee"></b></div>
+                      <div class="row-line total"><span>Total (incl. GST)</span><b id="pAmt"></b></div>
+                    </div>
+                    <div class="pay-demo" data-demo hidden>Demo mode: no real payment is taken. Connect your payment gateway in <code>NP_CONFIG</code> to go live.</div>
+                    <button type="button" class="btn btn-primary w-100" id="payBtn"><span data-label>Pay</span>&nbsp;<span id="payBtnAmt"></span>&nbsp;securely →</button>
+                    <div class="pay-error" id="payErr" role="alert" hidden></div>
+                    <div class="pay-methods"><span>UPI</span><span>Cards</span><span>Net banking</span><span>Wallets</span></div>
+                    <a href="#" class="pay-link" id="editBtn">← Edit my details</a>
+                  </div>
+                  <!-- Step 3: confirmation -->
+                  <div id="okPane" hidden>
+                    <div class="tick">✓</div>
+                    <h3 class="h4">Payment successful!</h3>
+                    <p>Your registration number</p>
+                    <div class="ref-badge" id="okRef">NP-000000</div>
+                    <div class="ok-meta"><div>👤 <b id="okName"></b></div><div>📅 <b id="okDate"></b></div><div>🖥️ <b id="okMode"></b></div><div>🧾 Payment ID: <b id="okPay"></b></div><div>✉️ Login credentials sent to <b id="okEmail"></b></div></div>
+                    <ul class="next-steps">
+                      <li><i>1️⃣</i><span>Check your email (and spam folder) for your <b>login ID &amp; password</b>.</span></li>
+                      <li><i>2️⃣</i><span>Log in on the test day and attempt the 90-minute test.</span></li>
+                      <li><i>3️⃣</i><span>A <b>counsellor will call you</b> to share your detailed report and scholarship, and help with admission.</span></li>
+                    </ul>
+                    <div class="ok-btns"><a id="okWa" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener">💬 Share on WhatsApp</a><a class="btn btn-outline-primary btn-sm" href="previous-year-papers.html">Practise with PYQs</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK FACTS -->
+    <section class="pt-5">
+      <div class="container"><div class="row g-3">
+        <div class="col-6 col-lg-3"><div class="fact-tile"><b>90 min</b><small>Test duration</small></div></div>
+        <div class="col-6 col-lg-3"><div class="fact-tile"><b>60</b><small>Questions</small></div></div>
+        <div class="col-6 col-lg-3"><div class="fact-tile"><b id="fFee">₹500</b><small>Test fee (incl. GST)</small></div></div>
+        <div class="col-6 col-lg-3"><div class="fact-tile"><b>Instant</b><small>Result &amp; rank</small></div></div>
+      </div></div>
+    </section>
+
+    <!-- SLABS -->
+    <section class="section" id="slabs">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">Scholarship Slabs</span><h2>The better you score, <span>the more you save</span></h2><p>Scholarship is applied on the tuition fee of the course you join. Slabs shown are indicative — your counsellor confirms the final amount.</p></div>
+        <div class="row g-3 g-lg-4">
+          <div class="col-sm-6 col-lg-3"><div class="card slab-card slab-top h-100"><span class="slab-tag">Top</span><div class="pc">100<sup>%</sup></div><h4>Top performers</h4><p>Score in the top band and join with a full tuition waiver.</p></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="card slab-card h-100"><div class="pc">75<sup>%</sup></div><h4>Excellent</h4><p>Strong scores earn a major fee waiver on your chosen program.</p></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="card slab-card h-100"><div class="pc">50<sup>%</sup></div><h4>Very good</h4><p>A solid score takes half off the tuition fee.</p></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="card slab-card h-100"><div class="pc">25<sup>%</sup></div><h4>Good</h4><p>Every participant who qualifies gets a meaningful discount.</p></div></div>
+        </div>
+        <p class="text-center text-muted small mt-3">* Scholarship applies to tuition fee only and is subject to terms &amp; conditions and seat availability.</p>
+      </div>
+    </section>
+
+    <!-- WHO CAN APPLY + PATTERN -->
+    <section class="section bg-tint">
+      <div class="container"><div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <span class="eyebrow">Who Can Apply</span>
+          <h2 class="seo-title">Open to students of <span class="text-royal">Class 6 to 12 &amp; droppers</span></h2>
+          <ul class="tick-list">
+            <li>Class 6–10 — Foundation, Olympiad and NTSE aspirants</li>
+            <li>Class 11–12 — IIT-JEE, NEET and Boards aspirants</li>
+            <li>Droppers / repeaters preparing for JEE or NEET</li>
+            <li>Students of any board — CBSE, ICSE or State</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h3 class="h5">Test pattern at a glance</h3>
+            <div class="table-wrap mt-3"><table class="table table-np" style="min-width:0">
+              <thead><tr><th>Class</th><th>Subjects</th><th>Questions</th></tr></thead>
+              <tbody>
+                  <tr><td><b>Class 6–8</b></td><td>Maths, Science, Mental Ability</td><td>50</td></tr>
+                  <tr><td><b>Class 9–10</b></td><td>Maths, Science, Mental Ability</td><td>60</td></tr>
+                  <tr><td><b>Class 11–12 (JEE)</b></td><td>Physics, Chemistry, Maths</td><td>60</td></tr>
+                  <tr><td><b>Class 11–12 / Dropper (NEET)</b></td><td>Physics, Chemistry, Biology</td><td>60</td></tr>
+              </tbody>
+            </table></div>
+            <p class="small text-muted mt-3 mb-0">Multiple-choice questions based on school syllabus. No negative marking for Class 6–10.</p>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">How It Works</span><h2>From registration to <span>admission in 6 steps</span></h2><p>Simple, transparent and completely online until you meet your counsellor.</p></div>
+        <div class="row g-3 steps">
+          <div class="col-6 col-lg-2"><div class="step"><b>Register</b><small>Fill the form and pick a test date</small></div></div>
+          <div class="col-6 col-lg-2"><div class="step"><b>Pay</b><small>Pay the test fee securely online</small></div></div>
+          <div class="col-6 col-lg-2"><div class="step"><b>Get login</b><small>Credentials arrive on your email</small></div></div>
+          <div class="col-6 col-lg-2"><div class="step"><b>Take the test</b><small>90-minute test, online or at a centre</small></div></div>
+          <div class="col-6 col-lg-2"><div class="step"><b>Meet counsellor</b><small>Get your detailed report &amp; scholarship</small></div></div>
+          <div class="col-6 col-lg-2"><div class="step"><b>Take admission</b><small>Join with your scholarship applied</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="section section-navy">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">Beyond the Scholarship</span><h2>What every participant <span>gets</span></h2></div>
+        <div class="row g-4">
+          <div class="col-md-4"><div class="card glass-card h-100"><span class="icon-box">📊</span><h4>Detailed performance report</h4><p>Subject-wise and chapter-wise analysis with strengths and weak areas.</p></div></div>
+          <div class="col-md-4"><div class="card glass-card h-100"><span class="icon-box">🧭</span><h4>Free career counselling</h4><p>One-on-one session to pick the right program, mode and study plan.</p></div></div>
+          <div class="col-md-4"><div class="card glass-card h-100"><span class="icon-box">🎁</span><h4>Free sample paper</h4><p>Sample papers sets to start preparing right away.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faqs">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">FAQs</span><h2>Scholarship test <span>questions</span></h2></div>
+        <div class="accordion np-accordion mx-auto" id="schFaq">
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq0" aria-expanded="true">What is the test fee and how do I pay?</button></h3>
+              <div id="faq0" class="accordion-collapse collapse show" data-bs-parent="#schFaq"><div class="accordion-body">The test fee is shown on this page (inclusive of GST). Pay securely online by UPI, card, net banking or wallet right after registering.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false">Do I need to prepare for the test?</button></h3>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#schFaq"><div class="accordion-body">The test is based on your current school syllabus. Revising your class topics is enough — you can also practise with our <a class="text-royal fw-semibold" href="previous-year-papers.html">free papers</a>.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">How will I take the test?</button></h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#schFaq"><div class="accordion-body">Choose Online or Offline while registering. For online mode, your login ID and password are emailed after payment: log in on the test day from a laptop, tablet or phone with a stable internet connection. For offline mode, our team calls you to confirm your centre and reporting time.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">When will I get my result and scholarship?</button></h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#schFaq"><div class="accordion-body">After the test, a Navizen Prime counsellor connects with you to share your detailed report, confirm your scholarship and guide you through admission.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">I paid but did not get my login credentials</button></h3>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#schFaq"><div class="accordion-body">Check your spam folder first. If it is not there within 30 minutes, call 7377-73-7790 or write to info@navizenprime.com with your registration number.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">Is the test fee refundable?</button></h3>
+              <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#schFaq"><div class="accordion-body">Refund and rescheduling are as per the Terms &amp; Conditions. The fee is adjusted in your course fee if you take admission (edit this line to match your policy).</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false">Is the scholarship transferable?</button></h3>
+              <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#schFaq"><div class="accordion-body">No. The scholarship is valid only for the registered student and the session mentioned in the offer letter.</div></div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta"><div class="container"><div class="cta-box"><div><h2>Seats for the next test are filling fast</h2><p>Register and pay online — it takes less than two minutes.</p></div><a href="#register" class="btn btn-accent">Register Now →</a></div></div></section>
+
+    <div class="sticky-register"><a href="#register" class="btn btn-primary w-100">🎓 Register for Scholarship Test</a></div>
+  </main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-3"><a href="index.html" class="footer-logo" aria-label="Navizen Prime home"><img alt="Navizen Prime" src="images/logo.svg"></a>
+        <div class="social mt-4">
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div></div>
+      <div class="col-6 col-lg-2"><h2 class="footer-title">Courses</h2><ul class="footer-links">
+        <li><a href="courses.html#jee">IIT-JEE Prep</a></li><li><a href="courses.html#neet">NEET Prep</a></li><li><a href="courses.html#foundation">Olympiads</a></li><li><a href="courses.html#foundation">Foundation (9-10)</a></li><li><a href="courses.html#foundation">Pre-Foundation (5-8)</a></li><li><a href="index.html#modes">Learning Modes</a></li></ul></div>
+      <div class="col-6 col-lg-4"><h2 class="footer-title">Quick Links</h2><ul class="footer-links">
+        <li><a href="about.html">About Us</a></li><li><a href="scholarship.html">Admission Test</a></li><li><a href="study-material.html">Sample Papers</a></li><li><a href="previous-year-papers.html">Previous Year Question Papers</a></li><li><a href="syllabus.html">Syllabus &amp; Exam Pattern</a></li><li><a href="resources.html">Resources</a></li><li><a href="index.html#faq">FAQs</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div class="col-lg-3"><h2 class="footer-title">Stay Connected</h2><a href="contact.html#enquire" class="btn btn-accent btn-sm">Book Free Counselling</a><a href="tel:7377737790" class="footer-phone">7377-7377-90</a><small>Toll free · Mon–Sun, 9 AM – 7 PM</small><div class="mt-3"><a href="mailto:info@navizenprime.com">info@navizenprime.com</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Navizen Prime. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms &amp; Conditions</a></span></div>
+  </div>
+</footer>
+
+<div class="float-call">
+  <a class="float-whatsapp" href="https://wa.me/917377737790" aria-label="Chat on WhatsApp"><svg class="ic fill" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg></a>
+  <a class="float-phone" href="tel:7377737790" aria-label="Call toll free"><svg class="ic fill" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+</div>
+
+<div class="offcanvas offcanvas-end m-menu" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+  <div class="offcanvas-header"><span class="visually-hidden" id="mobileMenuLabel">Menu</span><img class="brand-logo" alt="Navizen Prime" src="images/logo.svg" style="height:44px"><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>
+  <div class="offcanvas-body d-flex flex-column">
+    <ul class="m-list"><li><button class="m-link" type="button" data-bs-toggle="collapse" data-bs-target="#m0" aria-expanded="false" aria-controls="m0">Courses<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="collapse" id="m0"><ul class="m-sub"><li><a href="courses.html">All Courses</a></li><li><button class="m-link" type="button" data-bs-toggle="collapse" data-bs-target="#m0s1" aria-expanded="false" aria-controls="m0s1">IITJEE Prep<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="collapse" id="m0s1"><ul class="m-sub"><li><a href="courses.html#jee">Class 11+12</a></li><li><a href="courses.html#jee">Class 12</a></li><li><a href="courses.html#jee">Class XII Completed</a></li></ul></div></li><li><button class="m-link" type="button" data-bs-toggle="collapse" data-bs-target="#m0s2" aria-expanded="false" aria-controls="m0s2">NEET Prep<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="collapse" id="m0s2"><ul class="m-sub"><li><a href="courses.html#neet">Class 11+12</a></li><li><a href="courses.html#neet">Class 12</a></li><li><a href="courses.html#neet">Class XII Completed</a></li></ul></div></li><li><button class="m-link" type="button" data-bs-toggle="collapse" data-bs-target="#m0s3" aria-expanded="false" aria-controls="m0s3">Olympiads<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="collapse" id="m0s3"><ul class="m-sub"><li><a href="courses.html#foundation">Mathematics</a></li><li><a href="courses.html#foundation">Junior Science</a></li><li><a href="courses.html#foundation">Physics</a></li><li><a href="courses.html#foundation">Chemistry</a></li><li><a href="courses.html#foundation">Astronomy</a></li><li><a href="courses.html#foundation">Green</a></li></ul></div></li><li><button class="m-link" type="button" data-bs-toggle="collapse" data-bs-target="#m0s4" aria-expanded="false" aria-controls="m0s4">Foundation (9-10)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="collapse" id="m0s4"><ul class="m-sub"><li><a href="courses.html#foundation">Class 9</a></li><li><a href="courses.html#foundation">Class 10</a></li><li><a href="courses.html#foundation">Class 9+10</a></li></ul></div></li><li><button class="m-link" type="button" data-bs-toggle="collapse" data-bs-target="#m0s5" aria-expanded="false" aria-controls="m0s5">Pre-Foundation (5-8)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="collapse" id="m0s5"><ul class="m-sub"><li><a href="courses.html#foundation">Class 5</a></li><li><a href="courses.html#foundation">Class 6</a></li><li><a href="courses.html#foundation">Class 7</a></li><li><a href="courses.html#foundation">Class 8</a></li><li><a href="courses.html#foundation">Class 7+8</a></li></ul></div></li></ul></div></li><li><button class="m-link" type="button" data-bs-toggle="collapse" data-bs-target="#m1" aria-expanded="false" aria-controls="m1">Learning Modes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="collapse" id="m1"><ul class="m-sub"><li><a href="index.html#modes">Pure Offline</a></li><li><a href="index.html#modes">Pure Online</a></li><li><a href="index.html#modes">Hybrid</a></li><li><a href="courses.html">School Integrated Program</a></li><li><a href="courses.html">School Connect Program</a></li></ul></div></li><li><a class="m-link" href="index.html#about">Why Choose Us</a></li><li><button class="m-link" type="button" data-bs-toggle="collapse" data-bs-target="#m3" aria-expanded="false" aria-controls="m3">Resources<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="collapse" id="m3"><ul class="m-sub"><li><a href="study-material.html">Sample Papers</a></li><li><a href="previous-year-papers.html">Previous Year Question Papers</a></li><li><a href="syllabus.html">Syllabus &amp; Exam Pattern</a></li><li><a href="resources.html">All Resources</a></li></ul></div></li><li><a class="m-link active" href="scholarship.html">Admission Test</a></li><li><button class="m-link" type="button" data-bs-toggle="collapse" data-bs-target="#m5" aria-expanded="false" aria-controls="m5">More<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="collapse" id="m5"><ul class="m-sub"><li><a href="about.html">About Us</a></li><li><a href="contact.html">Careers</a></li><li><a href="resources.html">News</a></li><li><a href="resources.html">Notifications</a></li><li><a href="resources.html">Blogs</a></li><li><a href="contact.html">Contact Us</a></li></ul></div></li></ul>
+    <div class="mt-auto pt-4"><a class="btn btn-accent w-100" href="contact.html#enquire">Book Free Counselling</a><a class="d-block text-center mt-3 fw-semibold" style="color:var(--navy)" href="tel:7377737790">Toll Free 7377-7377-90</a></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="js/theme.js"></script>
+</body>
+</html>
