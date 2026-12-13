@@ -1,52 +1,57 @@
-// ---------- Helpers ----------
+// Filters, tabs and CSV export. The data itself lives in dashboard.html (plain table rows).
 var $=function(i){return document.getElementById(i)};
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function inF(x){var a=$('f1').value,b=$('f2').value,c=$('fc').value,k=$('fk').value;return(!a||x.date>=a)&&(!b||x.date<=b)&&(!c||x.test===c)&&(!k||x.cls===k)}
-function tag(t){var c={Paid:'ok',Appeared:'ok',Failed:'bad','Not tried':'wn','Not yet':'','Yes':'ok','No':'bad'}[t]||'';return '<span class="tag '+c+'">'+esc(t)+'</span>'}
-function inr(n){return '₹'+n.toLocaleString('en-IN')}
-var BASE=[['Date','date'],['Name','name'],['Email','email'],['Mobile','mobile'],['Class','cls'],['Program interested','prog'],['Scholarship test','test']];
-var COLS={
- all:BASE.concat([['Test status','status','t'],['Score','score'],['Payment (₹'+FEE+')','pay','t']]),
- paid:BASE.concat([['Test status','status','t'],['Amount','amt','m']]),
- fail:BASE.concat([['Attempt','attempt'],['Failure reason','reason'],['Paid later?','later','t']])
-};
-var TABS=[['all','All leads'],['paid','Payments received'],['fail','Payments failed']];
-var cur='all';
-function rows(t){
-  if(t==='fail')return FAILS.filter(inF);
-  var L=LEADS.filter(inF);
-  if(t==='paid')return L.filter(function(x){return x.pay==='Paid'}).map(function(x){var y=Object.assign({},x);y.amt=FEE;return y});
-  return L;
+var cur='led',NAMES={led:'leads',reg:'registered-paid',fail:'payment-failed'};
+function match(tr){
+  var a=$('f1').value,b=$('f2').value,k=$('fk').value,D=tr.dataset;
+  if(a&&D.date<a)return false;
+  if(b&&D.date>b)return false;
+  if(k&&D.cls!==k)return false;
+  if($('fst').value&&D.state!==$('fst').value)return false;
+  if($('fcy').value&&D.city!==$('fcy').value)return false;
+  if($('fc').value&&D.test!==$('fc').value)return false;
+  if(cur==='led'){if($('fs').value&&D.src!==$('fs').value)return false}
+  else if($('fm').value&&D.mode!==$('fm').value)return false;
+  return true;
 }
 function render(){
-  var L=LEADS.filter(inF),F=FAILS.filter(inF);
-  var paid=L.filter(function(x){return x.pay==='Paid'}).length;
-  var nt=L.filter(function(x){return x.pay==='Not tried'}).length;
-  $('kp').innerHTML=[['Total leads',L.length],['Payments received',paid],['Revenue',inr(paid*FEE)],['Failed attempts',F.length],['Payment not tried',nt]].map(function(k){return '<div class="kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join('');
-  var cnt={all:L.length,paid:paid,fail:F.length};
-  $('tabs').innerHTML=TABS.map(function(t){return '<button class="tab'+(t[0]===cur?' on':'')+'" data-t="'+t[0]+'">'+t[1]+' ('+cnt[t[0]]+')</button>'}).join('');
-  var d=rows(cur),cols=COLS[cur];
-  if(!d.length){$('tbl').innerHTML='<div class="empty">No records for these filters. Widen the date range or reset filters.</div>'}
-  else{
-    var h='<table><thead><tr>'+cols.map(function(c){return '<th>'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>';
-    d.slice(0,300).forEach(function(r){h+='<tr>'+cols.map(function(c){var v=r[c[1]];return '<td>'+(c[2]==='t'?tag(v):c[2]==='m'?inr(v):esc(v))+'</td>'}).join('')+'</tr>'});
-    $('tbl').innerHTML=h+'</tbody></table>';
-  }
-  $('cnt').textContent=d.length+' records'+(d.length>300?' (showing first 300; export has all)':'');
+  var tabs=document.querySelectorAll('.tab');
+  ['led','reg','fail'].forEach(function(id){
+    var shown=0;
+    document.querySelectorAll('#'+id+' tbody tr').forEach(function(tr){
+      var ok=match(tr);tr.classList.toggle('hide',!ok);if(ok)shown++;
+    });
+    document.querySelectorAll('.tab[data-t="'+id+'"]').forEach(function(t){
+      var lbl=t.textContent.replace(/ \(\d+\)$/,'');t.textContent=lbl+' ('+shown+')';t.classList.toggle('on',id===cur);
+    });
+    $(id).classList.toggle('hide',id!==cur);
+    if(id===cur){$('cnt').textContent=shown+' records';$('none').classList.toggle('hide',shown>0);$(id).classList.toggle('hide',shown===0)}
+  });
+  $('g2').classList.toggle('hide',cur==='led');$('g3').classList.toggle('hide',cur!=='led');
 }
 function exportCsv(){
-  var cols=COLS[cur],data=rows(cur);
-  var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  var csv=[cols.map(function(c){return q(c[0])}).join(',')].concat(data.map(function(r){return cols.map(function(c){return q(r[c[1]])}).join(',')})).join('\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=cur+'-'+iso(new Date())+'.csv';
+  var q=function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  var lines=[];
+  var heads=[].map.call(document.querySelectorAll('#'+cur+' th'),function(h){return q(h.textContent)});
+  lines.push(heads.join(','));
+  document.querySelectorAll('#'+cur+' tbody tr').forEach(function(tr){
+    if(tr.classList.contains('hide'))return;
+    lines.push([].map.call(tr.children,function(c){return q(c.textContent)}).join(','));
+  });
+  var d=new Date(),s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download=NAMES[cur]+'-'+s+'.csv';
   document.body.appendChild(a);a.click();a.remove();
 }
-// ---------- Init ----------
-function opts(id,all,list){$(id).innerHTML='<option value="">'+all+'</option>'+list.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')}
+var CITIES=[["Delhi", "Delhi"], ["Gurugram", "Haryana"], ["Noida", "Uttar Pradesh"], ["Lucknow", "Uttar Pradesh"], ["Jaipur", "Rajasthan"], ["Mumbai", "Maharashtra"], ["Pune", "Maharashtra"], ["Patna", "Bihar"], ["Kolkata", "West Bengal"], ["Bengaluru", "Karnataka"], ["Hyderabad", "Telangana"], ["Chandigarh", "Chandigarh"]];
+function fillCities(){
+  var s=$('fst').value,c=$('fcy').value;
+  $('fcy').innerHTML='<option value="">All cities</option>'+CITIES.filter(function(x){return !s||x[1]===s}).map(function(x){return '<option>'+x[0]+'</option>'}).join('');
+  $('fcy').value=c;
+}
+$('fst').addEventListener('change',fillCities);
+fillCities();
 try{if(!sessionStorage.getItem('nz_user'))location.replace('login.html')}catch(e){}
-opts('fc','All scholarship tests',TESTS);opts('fk','All classes',CLASSES);
-['f1','f2','fc','fk'].forEach(function(i){$(i).addEventListener('change',render)});
-$('reset').onclick=function(){['f1','f2','fc','fk'].forEach(function(i){$(i).value=''});render()};
+['f1','f2','fc','fk','fm','fs','fst','fcy'].forEach(function(i){$(i).addEventListener('change',render)});
+$('reset').onclick=function(){$('fst').value='';fillCities();['f1','f2','fc','fk','fm','fs','fst','fcy'].forEach(function(i){$(i).value=''});render()};
 $('tabs').onclick=function(e){var t=e.target.getAttribute('data-t');if(t){cur=t;render()}};
 $('exp').onclick=exportCsv;
 $('out').onclick=function(){try{sessionStorage.removeItem('nz_user')}catch(e){}location.href='login.html'};
