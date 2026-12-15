@@ -6,7 +6,7 @@ window.SITE_CONFIG = {
 
   // Scholarship test
   fee: 300,                        // in rupees, shown on the page (the server must charge the same amount)
-  testDate: '2026-12-27',          // YYYY-MM-DD, updates the date and countdown on every page
+  testDate: '2027-01-17',          // YYYY-MM-DD, updates the date and countdown on every page
   testHour: 10,                    // start time, 24-hour clock
 
   // Where lead and registration data is posted as JSON. Leave empty to only log it in the console.

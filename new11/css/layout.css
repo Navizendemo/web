@@ -49,7 +49,7 @@
   z-index: 1060;
 }
 .brand-logo {
-  height: 52px;
+  height: 70px;
   width: auto;
 }
 .navbar-nav.main > .nav-item > .nav-link {
@@ -292,11 +292,11 @@
 .footer-logo {
   display: inline-block;
   background: #fff;
-  padding: 0.7rem 1rem;
+  padding: 10px;
   border-radius: 12px;
 }
 .footer-logo img {
-  height: 44px;
+  height: 70px;
   display: block;
 }
 .footer-title {
@@ -325,6 +325,12 @@
 .site-footer a:hover {
   color: var(--orange);
 }
+
+.site-footer a.btn-accent:hover,
+.site-footer a.btn-accent:focus-visible {
+  color: #fff;
+}
+
 .social {
   display: flex;
   gap: 0.6rem;

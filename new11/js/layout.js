@@ -62,25 +62,25 @@
         '<a href="tel:+917377737790">' + ICON_PHONE + '+91 73777 37790</a>' +
         '<a class="d-none d-md-inline" href="mailto:query@navizenprime.com">' + ICON_MAIL + 'query@navizenprime.com</a>' +
       '</div>' +
-      '<span class="d-none d-md-inline"><span class="pulse" aria-hidden="true"></span>&nbsp; Admissions open for 2027–28 &nbsp;·&nbsp; NaviZen Quest admission test: Sunday, 27 December 2026</span>' +
+      '<span class="d-none d-md-inline"><span class="pulse" aria-hidden="true"></span>&nbsp; Admissions open for 2027–28 &nbsp;·&nbsp; NaviZen Quest admission test: Sunday, 17 January 2027</span>' +
     '</div></div>' +
     '<header class="site-header sticky-top"><nav class="navbar navbar-expand-xl" aria-label="Main navigation"><div class="container">' +
-      '<a class="navbar-brand" href="index.html" aria-label="NaviZen Prime home"><img class="brand-logo" alt="NaviZen Prime – a Horizon Group Company" src="images/logo.svg" width="164" height="52" decoding="async"></a>' +
+      '<a class="navbar-brand" href="index.html" aria-label="NaviZen Prime home"><img class="brand-logo" alt="NaviZen Prime – a Horizon Group Company" src="images/logo.svg" width="220" height="70" decoding="async"></a>' +
       '<div class="offcanvas offcanvas-end" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">' +
-        '<div class="offcanvas-header"><span class="visually-hidden" id="mainMenuLabel">Menu</span><img class="brand-logo" alt="NaviZen Prime" src="images/logo.svg" width="164" height="52" decoding="async"><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>' +
+        '<div class="offcanvas-header"><span class="visually-hidden" id="mainMenuLabel">Menu</span><img class="brand-logo" alt="NaviZen Prime" src="images/logo.svg" width="220" height="70" decoding="async"><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>' +
         '<div class="offcanvas-body"><ul class="navbar-nav main mx-auto">' +
           '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="courses.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Courses</a><ul class="dropdown-menu">' + courseMenu() + '</ul></li>' +
           '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="index.html#modes" role="button" data-bs-toggle="dropdown" aria-expanded="false">Learning Modes</a><ul class="dropdown-menu">' +
             '<li><a class="dropdown-item" href="index.html#modes">Offline</a></li><li><a class="dropdown-item" href="index.html#modes">Live Online</a></li><li><a class="dropdown-item" href="index.html#modes">Hybrid</a></li></ul></li>' +
           '<li class="nav-item"><a class="nav-link" href="index.html#about">Why Choose Us</a></li>' +
-          '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="resources.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Resources</a><ul class="dropdown-menu">' +
-            '<li><a class="dropdown-item" href="study-material.html">Sample Papers</a></li>' +
-            '<li><a class="dropdown-item" href="previous-year-papers.html">Previous Year Question Papers</a></li>' +
-            '<li><a class="dropdown-item" href="syllabus.html">Syllabus &amp; Exam Pattern</a></li>' +
-            '<li><a class="dropdown-item" href="resources.html">All Resources</a></li></ul></li>' +
+         // '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="resources.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Resources</a><ul class="dropdown-menu">' +
+//            '<li><a class="dropdown-item" href="study-material.html">Sample Papers</a></li>' +
+//            '<li><a class="dropdown-item" href="previous-year-papers.html">Previous Year Question Papers</a></li>' +
+//            '<li><a class="dropdown-item" href="syllabus.html">Syllabus &amp; Exam Pattern</a></li>' +
+//            '<li><a class="dropdown-item" href="resources.html">All Resources</a></li></ul></li>' +
           '<li class="nav-item"><a class="nav-link" href="scholarship.html">Admission Test</a></li>' +
           '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="about.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">More</a><ul class="dropdown-menu dropdown-menu-end">' +
-            '<li><a class="dropdown-item" href="about.html">About Us</a></li><li><a class="dropdown-item" href="contact.html">Contact Us</a></li></ul></li>' +
+            '<li><a class="dropdown-item" href="about.html">About Us</a></li><li><a class="dropdown-item" href="contact.html">Contact Us</a></li><li><a class="dropdown-item" href="study-material.html">Study Material</a></li><li><a class="dropdown-item" href="previous-year-papers.html">Previous Year Question Papers</a></ul></li>' +
         '</ul><a href="contact.html#enquire" class="btn btn-accent menu-cta d-md-none">Book Free Counselling</a></div>' +
       '</div>' +
       '<div class="d-flex align-items-center gap-2 ms-auto ms-xl-0"><a href="contact.html#enquire" class="btn btn-accent d-none d-md-inline-flex">Book Free Counselling</a>' +
@@ -101,7 +101,7 @@
       return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer" aria-label="' + s[0] + '"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="' + s[2] + '"/></svg></a>';
     }).join('');
     return '<footer class="site-footer"><div class="container"><div class="row g-4 g-lg-5">' +
-      '<div class="col-lg-3"><a href="index.html" class="footer-logo" aria-label="NaviZen Prime home"><img alt="NaviZen Prime" src="images/logo.svg" decoding="async" loading="lazy" width="139" height="44"></a><div class="social mt-4">' + social + '</div></div>' +
+      '<div class="col-lg-3"><a href="index.html" class="footer-logo" aria-label="NaviZen Prime home"><img alt="NaviZen Prime" src="images/logo.svg" decoding="async" loading="lazy" width="220" height="70"></a><div class="social mt-4">' + social + '</div></div>' +
       '<div class="col-6 col-lg-3"><h2 class="footer-title">Courses</h2><ul class="footer-links">' + footerCourses() + '</ul></div>' +
       '<div class="col-6 col-lg-3"><h2 class="footer-title">Quick Links</h2><ul class="footer-links">' +
         '<li><a href="about.html">About Us</a></li><li><a href="scholarship.html">NaviZen Quest</a></li><li><a href="study-material.html">Sample Papers</a></li>' +
