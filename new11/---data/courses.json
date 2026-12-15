@@ -1,0 +1,211 @@
+{
+  "_readme": "Single source of truth for the 8 course pages and their PDFs. Edit here, then run: node scripts/build-courses.js && node scripts/build-pdfs.js. A value of null in 'details' is shown to parents as 'Shared at counselling' until you fill it in.",
+  "session": "2027-28",
+  "centre": "Joyville (Shapoorji Pallonji Joyville), Plot No. 115, Dwarka Expressway, Sector 102, Gurugram, Haryana",
+  "phone": "+91 73777 37790",
+  "email": "query@navizenprime.com",
+  "bands": {
+    "junior": { "label": "Junior", "classes": "Class 5-7", "tagline": "Curiosity and strong fundamentals", "short": "Junior (Class 5-7)" },
+    "foundation": { "label": "Foundation | Olympiads", "classes": "Class 8-10", "tagline": "School, Boards and competitive readiness", "short": "Foundation | Olympiads (Class 8-10)" },
+    "senior": { "label": "JEE Main & Advanced | NEET | Boards | Olympiads", "classes": "Class 11-12", "tagline": "Specialised, goal-driven pathways", "short": "Class 11-12" },
+    "twelfth": { "label": "JEE Main & Advanced | NEET", "classes": "12th pass", "tagline": "An intensive, outcome-driven year", "short": "12th Pass" }
+  },
+  "defaults": {
+    "batches": {
+      "offline": "Weekday and weekend batches at our Dwarka Expressway centre",
+      "online": "Weekday batch, late evening"
+    },
+    "learningCycle": [
+      ["Learn", "Concept-based teaching"],
+      ["Practise", "Structured practice"],
+      ["Doubt resolution", "Every doubt cleared"],
+      ["Test", "Regular tests"],
+      ["Analytics", "Shows where to improve"],
+      ["Remedial", "Targeted support"]
+    ],
+    "mentoring": [
+      ["Identify potential", "We understand each student's level, strengths and needs."],
+      ["Set goals", "Clear, personalised and measurable goals."],
+      ["Track progress", "Data-driven reports, shared with parents."],
+      ["Keep improving", "Continuous feedback and remedial support."]
+    ]
+  },
+  "courses": [
+    {
+      "slug": "zenspark-class-5",
+      "file": "course-zenspark-class-5.html",
+      "name": "ZenSpark",
+      "classLabel": "Class 5",
+      "band": "junior",
+      "metaDesc": "ZenSpark Class 5 at NaviZen Prime: strong Maths and Science concepts, reasoning and first steps in Olympiads. Topics, batches, tests and parent updates.",
+      "intro": "ZenSpark is where a Class 5 child falls in love with Maths and Science. We build strong concepts, reasoning and analytical thinking, with the first steps in Olympiads.",
+      "highlights": ["Strong concepts in Maths and Science", "Reasoning and analytical thinking", "First steps in Olympiads"],
+      "forYou": ["Your child is in Class 5", "You want strong Maths and Science fundamentals early", "You want to build reasoning and problem-solving skills", "You want a gentle first step towards Olympiads"],
+      "next": "ZenRise Class 6",
+      "details": {
+        "duration": "1 academic year (2027-28)",
+        "subjects": [
+          ["Mathematics", ["Place value and large numbers", "Four operations and word problems", "Factors and multiples", "Fractions and decimals", "Measurement: length, mass, capacity and time", "Geometry, shapes, perimeter and area", "Data handling and patterns"]],
+          ["Science", ["Living things and habitats", "Plants and the human body", "Food and nutrition", "Materials and their properties", "Force, energy and simple machines", "Light, sound, water and air", "Earth and space"]],
+          ["Reasoning", ["Number and letter series", "Analogies and odd-one-out", "Coding-decoding basics", "Pattern completion and spatial reasoning"]]
+        ],
+        "totalHours": null, "weeklyClasses": null, "classDuration": null,
+        "tests": null, "practicePapers": null, "parentMeetings": null
+      }
+    },
+    {
+      "slug": "zenrise-class-6",
+      "file": "course-zenrise-class-6.html",
+      "name": "ZenRise",
+      "classLabel": "Class 6",
+      "band": "junior",
+      "metaDesc": "ZenRise Class 6 at NaviZen Prime: strong Maths and Science concepts, reasoning and first steps in Olympiads. Topics, batches, tests and parent updates.",
+      "intro": "ZenRise helps a Class 6 student rise from understanding to confident application. Strong Maths and Science concepts, reasoning and analytical thinking, with the first steps in Olympiads.",
+      "highlights": ["Strong concepts in Maths and Science", "Reasoning and analytical thinking", "First steps in Olympiads"],
+      "forYou": ["Your child is in Class 6", "You want concepts built properly, not memorised", "You want to build analytical thinking early", "You want a head start towards Olympiads"],
+      "next": "ZenLeap Class 7",
+      "details": {
+        "duration": "1 academic year (2027-28)",
+        "subjects": [
+          ["Mathematics", ["Knowing our numbers and whole numbers", "Playing with numbers", "Integers, fractions and decimals", "Basic geometry and symmetry", "Ratio and proportion", "Introduction to algebra", "Mensuration and data handling"]],
+          ["Science", ["Food and its components", "Fibre to fabric", "Sorting and separating materials", "Changes around us", "Plants, body movements and living organisms", "Motion and measurement of distances", "Light, shadows, electricity and magnets", "Water and air"]],
+          ["Reasoning", ["Series and analogies", "Classification and coding-decoding", "Direction sense and ranking", "Logical and spatial puzzles"]]
+        ],
+        "totalHours": null, "weeklyClasses": null, "classDuration": null,
+        "tests": null, "practicePapers": null, "parentMeetings": null
+      }
+    },
+    {
+      "slug": "zenleap-class-7",
+      "file": "course-zenleap-class-7.html",
+      "name": "ZenLeap",
+      "classLabel": "Class 7",
+      "band": "junior",
+      "metaDesc": "ZenLeap Class 7 at NaviZen Prime: strong Maths and Science concepts, reasoning and first steps in Olympiads. Topics, batches, tests and parent updates.",
+      "intro": "ZenLeap gives a Class 7 student the confidence to leap ahead. Strong Maths and Science concepts, reasoning and analytical thinking, with the first steps in Olympiads.",
+      "highlights": ["Strong concepts in Maths and Science", "Reasoning and analytical thinking", "First steps in Olympiads"],
+      "forYou": ["Your child is in Class 7", "You want a strong base before Foundation", "You want regular tests and clear feedback", "You want Olympiad exposure at the right pace"],
+      "next": "ZenLeap Class 8",
+      "details": {
+        "duration": "1 academic year (2027-28)",
+        "subjects": [
+          ["Mathematics", ["Integers, fractions and decimals", "Rational numbers", "Simple equations and algebraic expressions", "Lines, angles, triangles and congruence", "Comparing quantities", "Perimeter and area", "Exponents and powers", "Data handling and symmetry"]],
+          ["Science", ["Nutrition in plants and animals", "Respiration and transportation", "Reproduction in plants", "Heat, motion and time", "Electric current and its effects", "Light", "Acids, bases and salts", "Physical and chemical changes", "Weather, climate, soil, water and forests"]],
+          ["Reasoning", ["Number and figure series", "Analogies and classification", "Logical puzzles", "Data interpretation basics"]]
+        ],
+        "totalHours": null, "weeklyClasses": null, "classDuration": null,
+        "tests": null, "practicePapers": null, "parentMeetings": null
+      }
+    },
+    {
+      "slug": "zenleap-class-8",
+      "file": "course-zenleap-class-8.html",
+      "name": "ZenLeap",
+      "classLabel": "Class 8",
+      "band": "foundation",
+      "metaDesc": "ZenLeap Class 8 at NaviZen Prime: excellence in school exams, Olympiad preparation and a strong foundation for the path ahead. Topics, batches, tests and parent updates.",
+      "intro": "ZenLeap Class 8 is the bridge to the senior years. Excellence in school exams, Olympiad preparation and a strong foundation for the path ahead.",
+      "highlights": ["Excellence in school and Board exams", "Olympiad preparation", "Strong foundation for the path ahead"],
+      "forYou": ["Your child is in Class 8", "You want school marks and concepts to grow together", "You want Olympiad preparation", "You want a strong base before Class 9"],
+      "next": "ZenEdge Classes 9-10",
+      "details": {
+        "duration": "1 academic year (2027-28)",
+        "subjects": [
+          ["Mathematics", ["Rational numbers", "Linear equations in one variable", "Understanding quadrilaterals", "Squares, square roots, cubes and cube roots", "Algebraic expressions and identities", "Factorisation", "Mensuration", "Exponents and powers", "Direct and inverse proportion", "Data handling and graphs"]],
+          ["Science", ["Crop production and microorganisms", "Synthetic fibres, plastics, metals and non-metals", "Coal, petroleum and combustion", "Cell structure and reproduction in animals", "Force, pressure and friction", "Sound and light", "Chemical effects of electric current", "Stars, the solar system and natural phenomena"]],
+          ["Olympiad practice", ["Mathematical reasoning", "Logical and analytical problems", "Science application questions"]]
+        ],
+        "totalHours": null, "weeklyClasses": null, "classDuration": null,
+        "tests": null, "practicePapers": null, "parentMeetings": null
+      }
+    },
+    {
+      "slug": "zenedge-classes-9-10",
+      "file": "course-zenedge-classes-9-10.html",
+      "name": "ZenEdge",
+      "classLabel": "Classes 9-10",
+      "band": "foundation",
+      "metaDesc": "ZenEdge Classes 9-10 at NaviZen Prime: excellence in school and Board exams, Olympiad preparation and a strong foundation for JEE and NEET. Topics, batches, tests and parent updates.",
+      "intro": "ZenEdge gives Class 9 and 10 students the edge in school and Board exams, with Olympiad preparation and a strong foundation for the path ahead.",
+      "highlights": ["Excellence in school and Board exams", "Olympiad preparation", "Strong foundation for the path ahead"],
+      "forYou": ["Your child is in Class 9 or 10", "You want excellent Board results", "You want Olympiad preparation", "You want a strong base for JEE or NEET later"],
+      "next": "ZenPro JEE / ZenPro NEET Classes 11-12",
+      "details": {
+        "duration": "2-year programme (Classes 9-10), from 2027-28",
+        "subjects": [
+          ["Mathematics", ["Number systems, real numbers and polynomials", "Linear equations and quadratic equations", "Coordinate geometry", "Euclid's geometry, lines, angles and triangles", "Quadrilaterals and circles", "Arithmetic progressions", "Trigonometry", "Areas, surface areas and volumes", "Statistics and probability"]],
+          ["Physics", ["Motion, force and laws of motion", "Gravitation, work and energy", "Sound", "Light: reflection and refraction", "Electricity and magnetic effects", "Sources of energy"]],
+          ["Chemistry", ["Matter, atoms and molecules", "Structure of the atom", "Chemical reactions and equations", "Acids, bases and salts", "Metals and non-metals", "Carbon compounds", "Periodic classification"]],
+          ["Biology", ["Cell, tissues and diversity of life", "Health and disease", "Life processes", "Control and coordination", "Reproduction and heredity", "Our environment"]]
+        ],
+        "totalHours": null, "weeklyClasses": null, "classDuration": null,
+        "tests": null, "practicePapers": null, "parentMeetings": null
+      }
+    },
+    {
+      "slug": "zenpro-jee-classes-11-12",
+      "file": "course-zenpro-jee-classes-11-12.html",
+      "name": "ZenPro JEE",
+      "classLabel": "Classes 11-12",
+      "band": "senior",
+      "metaDesc": "ZenPro JEE Classes 11-12 at NaviZen Prime: JEE Main and Advanced with Board preparation, structured tests and detailed analysis. Topics, batches, tests and parent updates.",
+      "intro": "ZenPro JEE is the specialised pathway for Class 11 and 12 students aiming for engineering. JEE Main and Advanced preparation runs together with Boards, backed by structured tests and detailed analysis.",
+      "highlights": ["Tracks for engineering", "Board and entrance preparation together", "Structured tests with detailed analysis"],
+      "forYou": ["Your child is in Class 11 or 12", "Engineering through JEE Main and Advanced is the goal", "You want Board and JEE preparation in one plan", "You want clear analysis after every test"],
+      "next": "ZenApex 12th pass",
+      "details": {
+        "duration": "2-year programme (Classes 11-12), from 2027-28",
+        "subjects": [
+          ["Physics", ["Units, measurement and kinematics", "Laws of motion, work, energy and power", "Rotational motion and gravitation", "Properties of matter, thermodynamics and kinetic theory", "Oscillations and waves", "Electrostatics and current electricity", "Magnetism, EMI and alternating current", "Optics and dual nature of matter", "Atoms, nuclei and semiconductors"]],
+          ["Chemistry", ["Mole concept and atomic structure", "Chemical bonding and periodic table", "Thermodynamics, equilibrium and redox", "Solutions, electrochemistry and kinetics", "s, p, d and f block elements, coordination compounds", "General organic chemistry and hydrocarbons", "Haloalkanes, alcohols, aldehydes, ketones and acids", "Amines and biomolecules"]],
+          ["Mathematics", ["Sets, relations, functions and complex numbers", "Quadratic equations, sequences and series", "Permutations, combinations and binomial theorem", "Straight lines, circles and conic sections", "Trigonometry", "Limits, continuity and differentiation", "Integration and differential equations", "Matrices, determinants, vectors and 3D geometry", "Probability and statistics"]]
+        ],
+        "totalHours": null, "weeklyClasses": null, "classDuration": null,
+        "tests": null, "practicePapers": null, "parentMeetings": null
+      }
+    },
+    {
+      "slug": "zenpro-neet-classes-11-12",
+      "file": "course-zenpro-neet-classes-11-12.html",
+      "name": "ZenPro NEET",
+      "classLabel": "Classes 11-12",
+      "band": "senior",
+      "metaDesc": "ZenPro NEET Classes 11-12 at NaviZen Prime: NEET preparation with Board preparation, structured tests and detailed analysis. Topics, batches, tests and parent updates.",
+      "intro": "ZenPro NEET is the specialised pathway for Class 11 and 12 students aiming for medicine. NEET preparation runs together with Boards, backed by structured tests and detailed analysis.",
+      "highlights": ["Tracks for medicine", "Board and entrance preparation together", "Structured tests with detailed analysis"],
+      "forYou": ["Your child is in Class 11 or 12", "Medicine through NEET is the goal", "You want Board and NEET preparation in one plan", "You want clear analysis after every test"],
+      "next": "ZenApex 12th pass",
+      "details": {
+        "duration": "2-year programme (Classes 11-12), from 2027-28",
+        "subjects": [
+          ["Physics", ["Units, measurement and kinematics", "Laws of motion, work, energy and power", "Rotational motion and gravitation", "Properties of matter and thermodynamics", "Oscillations and waves", "Electrostatics and current electricity", "Magnetism, EMI and alternating current", "Optics and dual nature of matter", "Atoms, nuclei and semiconductors"]],
+          ["Chemistry", ["Mole concept and atomic structure", "Chemical bonding and periodic table", "Thermodynamics, equilibrium and redox", "Solutions, electrochemistry and kinetics", "p, d and f block elements, coordination compounds", "General organic chemistry and hydrocarbons", "Organic compounds with functional groups", "Biomolecules and chemistry in everyday life"]],
+          ["Biology: Botany and Zoology", ["Diversity of the living world", "Structural organisation in plants and animals", "Cell structure and cell division", "Plant physiology", "Human physiology", "Reproduction", "Genetics and evolution", "Biology and human welfare", "Biotechnology", "Ecology and environment"]]
+        ],
+        "totalHours": null, "weeklyClasses": null, "classDuration": null,
+        "tests": null, "practicePapers": null, "parentMeetings": null
+      }
+    },
+    {
+      "slug": "zenapex-12th-pass",
+      "file": "course-zenapex-12th-pass.html",
+      "name": "ZenApex",
+      "classLabel": "12th pass",
+      "band": "twelfth",
+      "metaDesc": "ZenApex for 12th pass students at NaviZen Prime: focused JEE and NEET batches, test series on the latest exam patterns and mentoring for rank and college choice.",
+      "intro": "ZenApex is an intensive, outcome-driven year for 12th pass students aiming for the top in JEE Main and Advanced or NEET.",
+      "highlights": ["Focused JEE and NEET batches", "Test series on the latest exam patterns", "Mentoring for rank and college choice"],
+      "forYou": ["Your child has passed Class 12", "The goal is JEE Main and Advanced or NEET", "You want a focused, outcome-driven year", "You want mentoring for rank and college choice"],
+      "next": "",
+      "details": {
+        "duration": "1 intensive year (2027-28)",
+        "subjects": [
+          ["JEE batch: Physics, Chemistry, Mathematics", ["Complete Class 11 and 12 syllabus, revised and extended", "Problem solving at JEE Main and Advanced level", "Chapter-wise and full-syllabus practice", "Time and accuracy strategy"]],
+          ["NEET batch: Physics, Chemistry, Biology", ["Complete Class 11 and 12 syllabus, revised and extended", "NCERT-based concept strengthening", "Question practice at NEET level", "Time and accuracy strategy"]]
+        ],
+        "totalHours": null, "weeklyClasses": null, "classDuration": null,
+        "tests": null, "practicePapers": null, "parentMeetings": null
+      }
+    }
+  ]
+}

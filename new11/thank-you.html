@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You | NaviZen Prime</title>
+<meta name="description" content="Thank you for contacting NaviZen Prime. A counsellor will call you shortly.">
+<meta name="theme-color" content="#243f95">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/inner.css">
+</head>
+<body class="thank-you-page">
+<div id="site-header"></div>
+<script src="js/layout.js"></script>
+
+<main id="main">
+    <!-- Enquiry thank-you page. Reached after the home-page or contact form.  URL: thank-you.html?source=home-enquiry | contact-page
+         Conversion event pushed to dataLayer: lead_enquiry  (set in <body data-conversion> via the script below). -->
+    <script>document.body.setAttribute('data-conversion', 'lead_enquiry');</script>
+
+    <section class="section">
+      <div class="container">
+        <div class="ty-card">
+          <div class="ty-tick" aria-hidden="true">✓</div>
+          <h1>Thank you<span data-ty-first></span>!</h1>
+          <p class="ty-lead">We have received your request. A Navizen Prime counsellor will call you shortly to discuss about our courses and <b>scholarship</b> test.</p>
+
+          <div class="pay-summary ty-summary">
+            <div class="row-line" data-ty-row><span>Name</span><b data-ty="name" data-ty-optional>—</b></div>
+            <div class="row-line" data-ty-row><span>Mobile</span><b data-ty="mobile" data-ty-optional>—</b></div>
+            <div class="row-line" data-ty-row><span>Program</span><b data-ty="program" data-ty-optional>—</b></div>
+            <div class="row-line" data-ty-row><span>Counselling mode</span><b data-ty="counselling_mode" data-ty-optional>—</b></div>
+          </div>
+
+        <!--  <ol class="ty-steps">
+            <li><b>Counsellor call</b><small>Expect a call on your number within one working day (Mon–Sun, 9 AM – 7 PM).</small></li>
+            <li><b>Personalised plan</b><small>We suggest the right program, learning mode and batch for your goal.</small></li>
+            <li><b>Scholarship test</b><small>Take the Scholarship Test to win up to 100% off your tuition fee.</small></li>
+          </ol>-->
+
+          <div class="ty-actions">
+            <a class="btn btn-accent" href="scholarship.html">Take the Scholarship Test →</a>
+           <!-- <a class="btn btn-outline-primary" href="syllabus.html">View Syllabus</a>-->
+            <a class="btn btn-outline-primary" href="index.html">Back to Home</a>
+          </div>
+          <p class="ty-help">Need help right now? Call <a href="tel:7377737790">7377-7377-90</a> (toll free).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<div id="site-footer"></div>
+
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/payment.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
