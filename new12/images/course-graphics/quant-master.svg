@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="Quant Master emblem">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#243f95"/><stop offset="1" stop-color="#142763"/></linearGradient>
+<radialGradient id="r" cx=".82" cy=".2" r=".7"><stop offset="0" stop-color="#F47920" stop-opacity=".55"/><stop offset="1" stop-color="#F47920" stop-opacity="0"/></radialGradient></defs>
+<rect width="420" height="300" rx="26" fill="url(#g)"/><rect width="420" height="300" rx="26" fill="url(#r)"/>
+<g opacity=".16" fill="#fff"><polygon points="250,300 330,190 420,190 420,300"/><polygon points="300,0 420,0 420,120"/></g>
+<g opacity=".9"><polygon points="28,36 74,-10 112,-10 66,36" fill="#F47920"/><polygon points="92,-10 150,-10 120,28" fill="#EF4123"/></g>
+<g transform="translate(210 160)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="-48" cy="-38" r="36"/><circle cx="48" cy="-38" r="36"/><circle cx="-48" cy="50" r="36"/><circle cx="48" cy="50" r="36"/><path d="M-48 -54 V-22 M-64 -38 H-32 M32 -38 H64 M-64 50 H-32 M40 42 L56 58 M40 58 L56 42" stroke-width="6"/><path d="M-48 36 v.1 M-48 64 v.1" stroke-width="9"/></g>
+</svg>
