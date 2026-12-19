@@ -51,7 +51,7 @@
     GROUPS.forEach(function (group) {
       group.courses.forEach(function (c) { html += '<li><a href="' + c[1] + '">' + c[0] + '</a></li>'; });
     });
-    return html + '<li><a href="index.html#modes">Learning Modes</a></li>';
+    return html ;
   }
 
   // ---- Header -------------------------------------------------------------------------------
@@ -99,8 +99,8 @@
       '<div class="col-lg-3"><a href="index.html" class="footer-logo" aria-label="NaviZen Prime home"><img alt="NaviZen Prime" src="images/logo.svg" decoding="async" loading="lazy" width="220" height="70"></a><div class="social mt-4">' + social + '</div></div>' +
       '<div class="col-6 col-lg-3"><h2 class="footer-title">Courses</h2><ul class="footer-links">' + footerCourses() + '</ul></div>' +
       '<div class="col-6 col-lg-3"><h2 class="footer-title">Quick Links</h2><ul class="footer-links">' +
-        '<li><a href="about.html">About Us</a></li><li><a href="scholarship.html">NaviZen Quest</a></li><li><a href="study-material.html">Sample Papers</a></li>' +
-        '<li><a href="previous-year-papers.html">Previous Year Question Papers</a></li><li><a href="syllabus.html">Syllabus &amp; Exam Pattern</a></li><li><a href="resources.html">Resources</a></li>' +
+        '<li><a href="about.html">About Us</a></li><li><a href="scholarship.html">NaviZen Quest</a></li>' +
+        '<li><a href="previous-year-papers.html">Previous Year Question Papers</a></li>' +
         '<li><a href="index.html#faq">FAQs</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>' +
       '<div class="col-lg-3"><h2 class="footer-title">Stay Connected</h2><a href="contact.html#enquire" class="btn btn-accent btn-sm">Book Free Counselling</a>' +
         '<a href="tel:+917377737790" class="footer-phone">+91 7377-7377-90</a><small>Mon–Sun, 9 AM – 7 PM</small>' +
